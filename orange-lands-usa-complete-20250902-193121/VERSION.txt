@@ -1,0 +1,22 @@
+Orange Lands USA - Projeto Completo
+Versão: 1.0.0
+Data: Tue Sep  2 19:31:21 EDT 2025
+Build: 20250902-193121
+
+Funcionalidades:
+- Sistema de Login com JWT e roles
+- Gerenciamento completo de propriedades
+- Gerenciamento de usuários
+- Páginas de descrição dinâmicas
+- Upload de imagens
+- Layout responsivo
+- Sistema de permissões
+- Deploy automatizado
+
+Tecnologias:
+- PHP 8.1+
+- MySQL/MariaDB 8.0+
+- HTML5, CSS3, JavaScript
+- Tailwind CSS
+- RESTful APIs
+- JWT Authentication

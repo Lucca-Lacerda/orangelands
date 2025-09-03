@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Carregamento de Propriedades - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .token-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        
+        .properties-list {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .property-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .property-item h4 {
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .property-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Teste de Carregamento de Propriedades</h1>
+            <p><strong>Orange Lands USA</strong> - Diagnóstico de Problemas</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🔍 DIAGNÓSTICO DE PROBLEMAS</h3>
+                <p><strong>Testando carregamento de propriedades com diferentes tokens</strong></p>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔑 Configuração de Token</h3>
+                <p>Digite o token de autenticação para testar:</p>
+                <input type="text" class="token-input" id="tokenInput" placeholder="Bearer admin123456789 ou viewer123456789" value="admin123456789">
+                <br>
+                <button class="btn" onclick="testWithToken()">🧪 Testar com Token</button>
+                <button class="btn btn-secondary" onclick="testAdmin()">👑 Testar Admin</button>
+                <button class="btn btn-secondary" onclick="testViewer()">👁️ Testar Viewer</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>📊 Resultados dos Testes</h3>
+                <div id="testResults" class="result">Clique em um dos botões acima para testar...</div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🏠 Lista de Propriedades</h3>
+                <div id="propertiesList" class="properties-list">
+                    <p class="info">As propriedades aparecerão aqui após o teste...</p>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔧 Testes Específicos</h3>
+                <button class="btn" onclick="testListProperties()">📋 Testar Listar Propriedades</button>
+                <button class="btn btn-secondary" onclick="testGetProperty()">🔍 Testar Buscar Propriedade</button>
+                <button class="btn btn-danger" onclick="testCreateProperty()">➕ Testar Criar Propriedade</button>
+                <button class="btn btn-secondary" onclick="clearResults()">🗑️ Limpar Resultados</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>📝 Instruções</h3>
+                <ol>
+                    <li><strong>Teste Admin:</strong> Clique em "Testar Admin" para testar com token de administrador</li>
+                    <li><strong>Teste Viewer:</strong> Clique em "Testar Viewer" para testar com token de visualizador</li>
+                    <li><strong>Token Customizado:</strong> Digite um token personalizado e clique em "Testar com Token"</li>
+                    <li><strong>Verifique Resultados:</strong> Os resultados aparecerão na seção "Resultados dos Testes"</li>
+                    <li><strong>Lista de Propriedades:</strong> As propriedades carregadas aparecerão na seção "Lista de Propriedades"</li>
+                    <li><strong>Testes Específicos:</strong> Use os botões para testar operações específicas</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentToken = 'admin123456789';
+        
+        function testWithToken() {
+            const token = document.getElementById('tokenInput').value.trim();
+            if (!token) {
+                showResult('❌ Por favor, digite um token válido');
+                return;
+            }
+            currentToken = token;
+            testListProperties();
+        }
+        
+        function testAdmin() {
+            currentToken = 'admin123456789';
+            document.getElementById('tokenInput').value = currentToken;
+            testListProperties();
+        }
+        
+        function testViewer() {
+            currentToken = 'viewer123456789';
+            document.getElementById('tokenInput').value = currentToken;
+            testListProperties();
+        }
+        
+        function testListProperties() {
+            showResult('🔄 Testando listagem de propriedades...');
+            
+            fetch('../api/listar.php', {
+                headers: {
+                    'Authorization': `Bearer ${currentToken}`
+                }
+            })
+            .then(response => {
+                showResult(`📡 Resposta HTTP: ${response.status} ${response.statusText}`);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    showResult(`✅ Sucesso! Total de propriedades: ${data.data.total}`);
+                    displayProperties(data.data.propriedades);
+                } else {
+                    showResult(`❌ Erro: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function testGetProperty() {
+            showResult('🔄 Testando busca de propriedade específica...');
+            
+            fetch('../api/buscar.php?id=1', {
+                headers: {
+                    'Authorization': `Bearer ${currentToken}`
+                }
+            })
+            .then(response => {
+                showResult(`📡 Resposta HTTP: ${response.status} ${response.statusText}`);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    showResult(`✅ Sucesso! Propriedade encontrada: ${data.data.titulo}`);
+                } else {
+                    showResult(`❌ Erro: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function testCreateProperty() {
+            showResult('🔄 Testando criação de propriedade...');
+            
+            fetch('../api/adicionar.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${currentToken}`
+                },
+                body: JSON.stringify({
+                    titulo: 'Teste de Criação',
+                    endereco: 'Endereço de Teste',
+                    acres: 1,
+                    parcel: '123',
+                    preco: 10000,
+                    descricao: 'Descrição de teste'
+                })
+            })
+            .then(response => {
+                showResult(`📡 Resposta HTTP: ${response.status} ${response.statusText}`);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    showResult(`✅ Sucesso! Propriedade criada com ID: ${data.data.id}`);
+                } else {
+                    showResult(`❌ Erro: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function displayProperties(properties) {
+            const container = document.getElementById('propertiesList');
+            
+            if (!properties || properties.length === 0) {
+                container.innerHTML = '<p class="warning">Nenhuma propriedade encontrada</p>';
+                return;
+            }
+            
+            let html = `<h4>📋 Propriedades Encontradas (${properties.length})</h4>`;
+            
+            properties.forEach(property => {
+                html += `
+                    <div class="property-item">
+                        <h4>${property.titulo}</h4>
+                        <p><strong>ID:</strong> ${property.id}</p>
+                        <p><strong>Endereço:</strong> ${property.endereco}</p>
+                        <p><strong>Preço:</strong> ${property.preco_formatado}</p>
+                        <p><strong>Acres:</strong> ${property.acres_formatado}</p>
+                        <p><strong>Status:</strong> ${property.isDeleted ? 'Deletada' : 'Ativa'}</p>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function showResult(message) {
+            const resultDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            resultDiv.textContent += `[${timestamp}] ${message}\n`;
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+        
+        function clearResults() {
+            document.getElementById('testResults').textContent = 'Resultados limpos...\n';
+            document.getElementById('propertiesList').innerHTML = '<p class="info">As propriedades aparecerão aqui após o teste...</p>';
+        }
+        
+        // Teste automático ao carregar a página
+        window.onload = function() {
+            showResult('🚀 Página carregada. Pronto para testes!');
+            showResult('💡 Dica: Clique em "Testar Admin" para começar');
+        };
+    </script>
+</body>
+</html>

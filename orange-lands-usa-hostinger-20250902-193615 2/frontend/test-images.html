@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Imagens - Orange Lands USA</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .image-test { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .image-test img { max-width: 300px; max-height: 200px; border: 1px solid #ccc; }
+        .success { border-color: #28a745; background-color: #d4edda; }
+        .error { border-color: #dc3545; background-color: #f8d7da; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste de Imagens - Orange Lands USA</h1>
+    
+    <div class="image-test success">
+        <h3>✅ Teste 1: Imagem Local (terreno1.jpeg)</h3>
+        <img src="assets/terreno1.jpeg" alt="Terreno 1" onload="this.parentElement.classList.add('success')" onerror="this.parentElement.classList.add('error')">
+        <p>Caminho: assets/terreno1.jpeg</p>
+    </div>
+    
+    <div class="image-test success">
+        <h3>✅ Teste 2: Imagem Local (terreno10.jpeg)</h3>
+        <img src="assets/terreno10.jpeg" alt="Terreno 10" onload="this.parentElement.classList.add('success')" onerror="this.parentElement.classList.add('error')">
+        <p>Caminho: assets/terreno10.jpeg</p>
+    </div>
+    
+    <div class="image-test success">
+        <h3>✅ Teste 3: Imagem Local (terreno5.jpeg)</h3>
+        <img src="assets/terreno5.jpeg" alt="Terreno 5" onload="this.parentElement.classList.add('success')" onerror="this.parentElement.classList.add('error')">
+        <p>Caminho: assets/terreno5.jpeg</p>
+    </div>
+    
+    <div class="image-test success">
+        <h3>✅ Teste 4: Imagem Local (terreno8.jpeg)</h3>
+        <img src="assets/terreno8.jpeg" alt="Terreno 8" onload="this.parentElement.classList.add('success')" onerror="this.parentElement.classList.add('error')">
+        <p>Caminho: assets/terreno8.jpeg</p>
+    </div>
+    
+    <hr>
+    
+    <h2>🔗 Links de Teste</h2>
+    <ul>
+        <li><a href="index.html">🏠 Página Principal</a></li>
+        <li><a href="http://localhost:8000/admin/painel.php">👨‍💼 Painel Admin</a></li>
+        <li><a href="http://localhost:8000/test-api.php">🧪 Teste das APIs</a></li>
+    </ul>
+    
+    <script>
+        // Verificar se todas as imagens carregaram
+        window.addEventListener('load', function() {
+            const images = document.querySelectorAll('img');
+            let loadedCount = 0;
+            let errorCount = 0;
+            
+            images.forEach(img => {
+                if (img.complete && img.naturalHeight !== 0) {
+                    loadedCount++;
+                } else {
+                    errorCount++;
+                }
+            });
+            
+            console.log(`✅ Imagens carregadas: ${loadedCount}`);
+            console.log(`❌ Imagens com erro: ${errorCount}`);
+            
+            if (errorCount === 0) {
+                document.body.style.backgroundColor = '#f8fff8';
+            } else {
+                document.body.style.backgroundColor = '#fff8f8';
+            }
+        });
+    </script>
+</body>
+</html>

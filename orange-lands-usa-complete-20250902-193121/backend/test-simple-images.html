@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste Simples de Imagens - Orange Lands USA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success { border-color: #28a745; background: #d4edda; }
+        .error { border-color: #dc3545; background: #f8d7da; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste Simples de Imagens</h1>
+        <p><strong>Orange Lands USA</strong> - Teste direto de URLs de imagens</p>
+        
+        <div class="test-section">
+            <h3>🖼️ Teste de Imagens Antigas</h3>
+            <p>Testando URLs diretas para imagens antigas:</p>
+            
+            <div>
+                <h4>Imagem 1: terreno10.jpeg</h4>
+                <img src="../frontend/assets/terreno10.jpeg" class="test-image" alt="terreno10" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno10.jpeg carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno10.jpeg')">
+                <p>URL: <code>../frontend/assets/terreno10.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>Imagem 2: terreno4.jpeg</h4>
+                <img src="../frontend/assets/terreno4.jpeg" class="test-image" alt="terreno4" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno4.jpeg carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno4.jpeg')">
+                <p>URL: <code>../frontend/assets/terreno4.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>Imagem 3: terreno6.jpeg</h4>
+                <img src="../frontend/assets/terreno6.jpeg" class="test-image" alt="terreno6" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno6.jpeg carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno6.jpeg')">
+                <p>URL: <code>../frontend/assets/terreno6.jpeg</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Teste via serve-image.php</h3>
+            <p>Testando através do serve-image.php:</p>
+            
+            <div>
+                <h4>Imagem 1: via serve-image.php</h4>
+                <img src="../serve-image.php?path=assets/terreno10.jpeg" class="test-image" alt="terreno10 via serve-image" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno10.jpeg via serve-image carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno10.jpeg via serve-image')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno10.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>Imagem 2: via serve-image.php</h4>
+                <img src="../serve-image.php?path=assets/terreno4.jpeg" class="test-image" alt="terreno4 via serve-image" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno4.jpeg via serve-image carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno4.jpeg via serve-image')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno4.jpeg</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🆕 Teste de Imagens Novas</h3>
+            <p>Testando imagens novas (uploads):</p>
+            
+            <div>
+                <h4>Imagem Nova: via serve-image.php</h4>
+                <img src="../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png" class="test-image" alt="propriedade nova" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ Imagem nova carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar imagem nova')">
+                <p>URL: <code>../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📝 Instruções</h3>
+            <ol>
+                <li>Abra o console do navegador (F12)</li>
+                <li>Recarregue esta página</li>
+                <li>Verifique se as imagens carregam corretamente</li>
+                <li>Observe as mensagens no console</li>
+                <li>Se alguma imagem não carregar, verifique a URL no console</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        console.log('🚀 Página de teste carregada');
+        console.log('📝 Verifique se as imagens carregam corretamente');
+        console.log('🔍 Se alguma imagem não carregar, verifique a URL no console');
+    </script>
+</body>
+</html>

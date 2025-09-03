@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Integração - Backend</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .property { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { color: red; }
+        .success { color: green; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste de Integração com Backend</h1>
+    
+    <div>
+        <button onclick="testBackendConnection()">🔌 Testar Conexão Backend</button>
+        <button onclick="loadProperties()">📋 Carregar Propriedades</button>
+        <button onclick="clearResults()">🗑️ Limpar Resultados</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script>
+        const BACKEND_URL = 'http://localhost:8000';
+        
+        function showResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `property ${type}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            results.appendChild(div);
+        }
+        
+        async function testBackendConnection() {
+            try {
+                showResult('🔍 Testando conexão com backend...', 'info');
+                const response = await fetch(`${BACKEND_URL}/api/listar.php`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult(`✅ Conexão OK! Status: ${response.status}`, 'success');
+                    showResult(`📊 Total de propriedades: ${data.data.total}`, 'success');
+                } else {
+                    showResult(`❌ Erro HTTP: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ Erro de conexão: ${error.message}`, 'error');
+            }
+        }
+        
+        async function loadProperties() {
+            try {
+                showResult('📥 Carregando propriedades...', 'info');
+                const response = await fetch(`${BACKEND_URL}/api/listar.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult(`✅ ${data.data.propriedades.length} propriedades carregadas!`, 'success');
+                    
+                    data.data.propriedades.forEach((prop, index) => {
+                        showResult(`🏠 ${index + 1}. ${prop.titulo} - ${prop.preco_formatado} - ${prop.acres_formatado}`, 'success');
+                    });
+                } else {
+                    showResult(`❌ Erro ao carregar: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ Erro: ${error.message}`, 'error');
+            }
+        }
+        
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+        
+        // Teste automático ao carregar a página
+        window.addEventListener('load', () => {
+            showResult('🚀 Página carregada. Clique nos botões para testar!', 'info');
+        });
+    </script>
+</body>
+</html>
+
+

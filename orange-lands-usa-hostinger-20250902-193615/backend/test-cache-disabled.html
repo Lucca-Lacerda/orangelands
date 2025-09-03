@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Cache Desabilitado - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .property-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .property-link {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.2s;
+        }
+        
+        .property-link:hover {
+            border-color: #10b981;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+        }
+        
+        .property-link h4 {
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .property-link p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .timestamp {
+            background: #e0f2fe;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .timestamp h4 {
+            color: #0c4a6e;
+            margin-bottom: 10px;
+        }
+        
+        .timestamp p {
+            color: #0c4a6e;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Teste de Cache Desabilitado</h1>
+            <p><strong>Orange Lands USA</strong> - Verificação de Cache das Páginas de Descrição</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🚫 CACHE DESABILITADO PARA DESENVOLVIMENTO</h3>
+                <p><strong>As páginas de descrição agora não são mais armazenadas em cache pelo navegador</strong></p>
+            </div>
+            
+            <div class="timestamp">
+                <h4>⏰ Timestamp da Página</h4>
+                <p id="pageTimestamp">Carregando...</p>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔗 Links para Páginas de Descrição</h3>
+                <p>Clique nos links abaixo para testar se o cache está desabilitado. Cada vez que você acessar, deve ver a versão mais recente:</p>
+                
+                <div class="property-links">
+                    <a href="property.php?id=1" class="property-link" target="_blank">
+                        <h4>324 Sandpiper St</h4>
+                        <p>ID: 1 - Teste de cache</p>
+                    </a>
+                    
+                    <a href="property.php?id=2" class="property-link" target="_blank">
+                        <h4>123 Roebuck St</h4>
+                        <p>ID: 2 - Teste de cache</p>
+                    </a>
+                    
+                    <a href="property.php?id=3" class="property-link" target="_blank">
+                        <h4>408 Mourning Dove Rd</h4>
+                        <p>ID: 3 - Teste de cache</p>
+                    </a>
+                    
+                    <a href="property.php?id=4" class="property-link" target="_blank">
+                        <h4>5142 Pueblo Ave</h4>
+                        <p>ID: 4 - Teste de cache</p>
+                    </a>
+                    
+                    <a href="property.php?id=5" class="property-link" target="_blank">
+                        <h4>Adrian Ave, Interlachen</h4>
+                        <p>ID: 5 - Teste de cache</p>
+                    </a>
+                    
+                    <a href="property.php?id=25" class="property-link" target="_blank">
+                        <h4>09090909</h4>
+                        <p>ID: 25 - Propriedade mais recente</p>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🧪 Testes de Cache</h3>
+                <button class="btn" onclick="testCacheHeaders()">📡 Verificar Headers de Cache</button>
+                <button class="btn" onclick="testPageReload()">🔄 Testar Recarregamento</button>
+                <button class="btn" onclick="testMultipleRequests()">🔁 Testar Múltiplas Requisições</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>📝 Resultados dos Testes</h3>
+                <div id="testResults" class="result">Clique nos botões para começar os testes...</div>
+            </div>
+            
+            <div class="test-section">
+                <h3>📋 Instruções para Testar</h3>
+                <ol>
+                    <li><strong>Abra uma página de descrição:</strong> Clique em um dos links acima</li>
+                    <li><strong>Faça uma alteração:</strong> Edite a propriedade no admin</li>
+                    <li><strong>Recarregue a página:</strong> Use F5 ou Ctrl+R</li>
+                    <li><strong>Verifique:</strong> A alteração deve aparecer imediatamente</li>
+                    <li><strong>Teste múltiplas vezes:</strong> Cada recarregamento deve mostrar a versão mais recente</li>
+                </ol>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔧 Headers Implementados</h3>
+                <ul>
+                    <li><strong>Cache-Control:</strong> no-cache, no-store, must-revalidate</li>
+                    <li><strong>Pragma:</strong> no-cache</li>
+                    <li><strong>Expires:</strong> 0</li>
+                    <li><strong>Last-Modified:</strong> Timestamp atual</li>
+                    <li><strong>ETag:</strong> Hash único baseado no tempo</li>
+                    <li><strong>Meta Tags HTML:</strong> Cache-Control, Pragma, Expires</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Atualizar timestamp da página
+        function updateTimestamp() {
+            const now = new Date();
+            const timestamp = now.toLocaleString('pt-BR', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('pageTimestamp').textContent = timestamp;
+        }
+        
+        function testCacheHeaders() {
+            showResult('🔄 Testando headers de cache...');
+            
+            // Simular requisição para verificar headers
+            fetch('property.php?id=1', { method: 'HEAD' })
+            .then(response => {
+                const headers = response.headers;
+                
+                showResult('📡 Headers de resposta:');
+                showResult(`   Cache-Control: ${headers.get('Cache-Control') || 'Não definido'}`);
+                showResult(`   Pragma: ${headers.get('Pragma') || 'Não definido'}`);
+                showResult(`   Expires: ${headers.get('Expires') || 'Não definido'}`);
+                showResult(`   Last-Modified: ${headers.get('Last-Modified') || 'Não definido'}`);
+                showResult(`   ETag: ${headers.get('ETag') || 'Não definido'}`);
+                
+                if (headers.get('Cache-Control')?.includes('no-cache')) {
+                    showResult('✅ Cache-Control configurado corretamente');
+                } else {
+                    showResult('❌ Cache-Control não configurado corretamente');
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro ao testar headers: ${error.message}`);
+            });
+        }
+        
+        function testPageReload() {
+            showResult('🔄 Testando recarregamento da página...');
+            
+            const startTime = Date.now();
+            
+            // Recarregar a página atual
+            setTimeout(() => {
+                window.location.reload(true);
+            }, 1000);
+            
+            showResult('⏱️ Página será recarregada em 1 segundo...');
+            showResult('🔄 Verifique se o timestamp mudou após o recarregamento');
+        }
+        
+        function testMultipleRequests() {
+            showResult('🔁 Testando múltiplas requisições...');
+            
+            const requests = [];
+            const startTime = Date.now();
+            
+            // Fazer 5 requisições para a mesma página
+            for (let i = 0; i < 5; i++) {
+                requests.push(
+                    fetch('property.php?id=1', { method: 'HEAD' })
+                    .then(response => {
+                        const etag = response.headers.get('ETag');
+                        return { request: i + 1, etag, timestamp: Date.now() };
+                    })
+                );
+            }
+            
+            Promise.all(requests)
+            .then(results => {
+                showResult('📊 Resultados das requisições:');
+                results.forEach(result => {
+                    showResult(`   Requisição ${result.request}: ETag = ${result.etag}`);
+                });
+                
+                // Verificar se os ETags são diferentes (indicando que não há cache)
+                const etags = results.map(r => r.etag);
+                const uniqueEtags = [...new Set(etags)];
+                
+                if (uniqueEtags.length > 1) {
+                    showResult('✅ ETags diferentes - Cache desabilitado corretamente');
+                } else {
+                    showResult('⚠️ ETags iguais - Pode haver cache');
+                }
+                
+                const endTime = Date.now();
+                showResult(`⏱️ Tempo total: ${endTime - startTime}ms`);
+            })
+            .catch(error => {
+                showResult(`❌ Erro ao testar múltiplas requisições: ${error.message}`);
+            });
+        }
+        
+        function showResult(message) {
+            const resultDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            resultDiv.textContent += `[${timestamp}] ${message}\n`;
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+        
+        // Atualizar timestamp a cada segundo
+        setInterval(updateTimestamp, 1000);
+        
+        // Executar ao carregar a página
+        window.onload = function() {
+            updateTimestamp();
+            showResult('🚀 Página carregada. Cache desabilitado para desenvolvimento!');
+            showResult('💡 Dica: Abra as páginas de descrição em novas abas para testar');
+        };
+    </script>
+</body>
+</html>

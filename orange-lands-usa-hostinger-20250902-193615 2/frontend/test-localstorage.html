@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste do localStorage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-md mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Teste do localStorage</h1>
+        
+        <div class="space-y-4">
+            <button onclick="testLocalStorage()" class="w-full px-4 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+                🧪 Testar localStorage
+            </button>
+            
+            <button onclick="setPropertyMessage()" class="w-full px-4 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors">
+                💾 Salvar Mensagem de Propriedade
+            </button>
+            
+            <button onclick="getPropertyMessage()" class="w-full px-4 py-3 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 transition-colors">
+                📖 Ler Mensagem de Propriedade
+            </button>
+            
+            <button onclick="clearPropertyMessage()" class="w-full px-4 py-3 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors">
+                🗑️ Limpar Mensagem
+            </button>
+            
+            <button onclick="goToMainPage()" class="w-full px-4 py-3 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 transition-colors">
+                🏠 Ir para Página Principal
+            </button>
+        </div>
+        
+        <div id="output" class="mt-6 p-4 bg-white rounded-lg border">
+            <p class="text-gray-600">Resultados aparecerão aqui...</p>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const output = document.getElementById('output');
+            output.innerHTML += `<p class="text-sm text-gray-800">${new Date().toLocaleTimeString()}: ${message}</p>`;
+            console.log(message);
+        }
+        
+        function testLocalStorage() {
+            log('=== TESTE DO LOCALSTORAGE ===');
+            log('1. Verificando se localStorage está disponível...');
+            
+            if (typeof localStorage !== 'undefined') {
+                log('✅ localStorage está disponível');
+                
+                try {
+                    log('2. Testando setItem...');
+                    localStorage.setItem('test', 'Teste do localStorage');
+                    log('✅ setItem funcionou!');
+                    
+                    log('3. Testando getItem...');
+                    const testValue = localStorage.getItem('test');
+                    log(`✅ getItem retornou: "${testValue}"`);
+                    
+                    log('4. Testando removeItem...');
+                    localStorage.removeItem('test');
+                    log('✅ removeItem funcionou!');
+                    
+                    log('5. Verificando se foi removido...');
+                    const removedValue = localStorage.getItem('test');
+                    log(`✅ Valor removido: ${removedValue === null ? 'SIM' : 'NÃO'}`);
+                    
+                } catch (error) {
+                    log(`❌ ERRO no localStorage: ${error.message}`);
+                }
+            } else {
+                log('❌ localStorage não está disponível');
+            }
+        }
+        
+        function setPropertyMessage() {
+            const message = `Olá! Gostaria de saber mais sobre o terreno 324 Sandpiper St (Lake Placid, Florida 33852).
+
+Preco: $15,500
+Parcel: C-20-36-30-140-0180-0170
+Acres: 0.5 acres
+
+Interesso-me pelas opcoes de pagamento a vista (com desconto de 6%) ou financiamento parcelado (20% entrada, 36x).
+
+Por favor, entre em contato para mais detalhes.`;
+            
+            try {
+                localStorage.setItem('propertyMessage', message);
+                log('✅ Mensagem de propriedade salva no localStorage');
+                log(`📝 Mensagem: "${message.substring(0, 50)}..."`);
+            } catch (error) {
+                log(`❌ ERRO ao salvar mensagem: ${error.message}`);
+            }
+        }
+        
+        function getPropertyMessage() {
+            try {
+                const message = localStorage.getItem('propertyMessage');
+                if (message) {
+                    log('✅ Mensagem encontrada no localStorage');
+                    log(`📖 Mensagem: "${message.substring(0, 100)}..."`);
+                } else {
+                    log('⚠️ Nenhuma mensagem encontrada no localStorage');
+                }
+            } catch (error) {
+                log(`❌ ERRO ao ler mensagem: ${error.message}`);
+            }
+        }
+        
+        function clearPropertyMessage() {
+            try {
+                localStorage.removeItem('propertyMessage');
+                log('✅ Mensagem removida do localStorage');
+            } catch (error) {
+                log(`❌ ERRO ao remover mensagem: ${error.message}`);
+            }
+        }
+        
+        function goToMainPage() {
+            log('🔄 Redirecionando para página principal...');
+            setTimeout(() => {
+                window.location.href = 'index.html#contato';
+            }, 1000);
+        }
+        
+        // Executar teste automático ao carregar
+        window.addEventListener('load', () => {
+            log('🚀 Página carregada, executando teste automático...');
+            setTimeout(testLocalStorage, 500);
+        });
+    </script>
+</body>
+</html>
+
+

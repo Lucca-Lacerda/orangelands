@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste Final - Orange Lands USA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success { border-color: #28a745; background: #d4edda; }
+        .error { border-color: #dc3545; background: #f8d7da; }
+        .url-test {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste Final - Correção Definitiva</h1>
+        <p><strong>Orange Lands USA</strong> - Usando serve-image.php para todas as imagens</p>
+        
+        <div class="test-section">
+            <h3>🔧 Solução Final</h3>
+            <p>Usando serve-image.php para todas as imagens (antigas e novas):</p>
+            
+            <div class="url-test">
+                <strong>Nova Abordagem:</strong> Todas as imagens usam serve-image.php<br>
+                <strong>URL Padrão:</strong> ../serve-image.php?path=IMAGEM_PATH<br>
+                <strong>Vantagem:</strong> serve-image.php resolve os caminhos automaticamente
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🖼️ Teste de Imagens Antigas via serve-image.php</h3>
+            <p>Testando imagens antigas através do serve-image.php:</p>
+            
+            <div>
+                <h4>terreno10.jpeg</h4>
+                <img src="../serve-image.php?path=assets/terreno10.jpeg" class="test-image" alt="terreno10" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno10.jpeg via serve-image carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno10.jpeg via serve-image')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno10.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>terreno4.jpeg</h4>
+                <img src="../serve-image.php?path=assets/terreno4.jpeg" class="test-image" alt="terreno4" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno4.jpeg via serve-image carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno4.jpeg via serve-image')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno4.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>terreno6.jpeg</h4>
+                <img src="../serve-image.php?path=assets/terreno6.jpeg" class="test-image" alt="terreno6" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno6.jpeg via serve-image carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno6.jpeg via serve-image')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno6.jpeg</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🆕 Teste de Imagens Novas via serve-image.php</h3>
+            <p>Testando imagens novas (já funcionavam):</p>
+            
+            <div>
+                <h4>Imagem Nova</h4>
+                <img src="../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png" class="test-image" alt="propriedade nova" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ Imagem nova via serve-image carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar imagem nova via serve-image')">
+                <p>URL: <code>../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📝 Instruções</h3>
+            <ol>
+                <li>Abra o console do navegador (F12)</li>
+                <li>Recarregue esta página</li>
+                <li>Verifique se TODAS as imagens carregam corretamente</li>
+                <li>Observe as mensagens no console</li>
+                <li>Se todas carregarem, a correção definitiva funcionou!</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        console.log('🚀 Página de teste final carregada');
+        console.log('🔧 Testando solução definitiva: serve-image.php para todas as imagens');
+        console.log('📝 Verifique se todas as imagens carregam corretamente');
+        
+        // Simular a nova lógica do JavaScript
+        function testNewImageUrl(imagem_url) {
+            const imageUrl = `../serve-image.php?path=${encodeURIComponent(imagem_url)}`;
+            
+            console.log(`Nova URL para ${imagem_url}:`, imageUrl);
+            
+            return imageUrl;
+        }
+        
+        // Testar com exemplos
+        console.log('🧪 Testando nova lógica de construção de URLs:');
+        testNewImageUrl('assets/terreno10.jpeg');
+        testNewImageUrl('serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png');
+    </script>
+</body>
+</html>

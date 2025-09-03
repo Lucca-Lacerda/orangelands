@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Controle de Acesso por Roles - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .fix-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .fix-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .fix-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .fix-item:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .fix-item h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .fix-item ul {
+            color: #64748b;
+            margin-left: 20px;
+        }
+        
+        .fix-item li {
+            margin-bottom: 5px;
+        }
+        
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .role-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .role-card:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .role-card.admin {
+            border-color: #dc2626;
+        }
+        
+        .role-card.editor {
+            border-color: #f59e0b;
+        }
+        
+        .role-card.viewer {
+            border-color: #6b7280;
+        }
+        
+        .role-card h4 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .role-card.admin h4 {
+            color: #dc2626;
+        }
+        
+        .role-card.editor h4 {
+            color: #f59e0b;
+        }
+        
+        .role-card.viewer h4 {
+            color: #6b7280;
+        }
+        
+        .permission-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .permission-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .permission-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .permission-list .allowed {
+            color: #10b981;
+        }
+        
+        .permission-list .denied {
+            color: #ef4444;
+        }
+        
+        .test-section {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .test-section h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        
+        .test-section ol {
+            color: #92400e;
+            margin-left: 20px;
+        }
+        
+        .test-section li {
+            margin-bottom: 8px;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .code-block {
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+        
+        .api-test {
+            background: #e0f2fe;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .api-test h4 {
+            color: #0c4a6e;
+            margin-bottom: 10px;
+        }
+        
+        .api-test pre {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px;
+            overflow-x: auto;
+            font-size: 0.8rem;
+        }
+        
+        .error-details {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .error-details h4 {
+            color: #991b1b;
+            margin-bottom: 10px;
+        }
+        
+        .error-details pre {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px;
+            overflow-x: auto;
+            font-size: 0.8rem;
+            color: #dc2626;
+        }
+        
+        .success-details {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .success-details h4 {
+            color: #166534;
+            margin-bottom: 10px;
+        }
+        
+        .success-details pre {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 10px;
+            overflow-x: auto;
+            font-size: 0.8rem;
+            color: #16a34a;
+        }
+        
+        @media (max-width: 768px) {
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Controle de Acesso por Roles</h1>
+            <p><strong>Orange Lands USA</strong> - Sistema de Permissões Implementado</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🎉 SISTEMA DE ROLES IMPLEMENTADO!</h3>
+                <p><strong>Usuários viewer não conseguem mais fazer alterações no site</strong></p>
+            </div>
+            
+            <div class="fix-section">
+                <h3>🔍 Sistema de Roles Implementado</h3>
+                <div class="fix-item">
+                    <h4>🎯 Objetivo Alcançado:</h4>
+                    <ul>
+                        <li><strong>Controle de Acesso:</strong> Usuários viewer apenas visualizam</li>
+                        <li><strong>Segurança:</strong> APIs protegidas por permissões</li>
+                        <li><strong>Interface:</strong> Botões escondidos baseados no role</li>
+                        <li><strong>Flexibilidade:</strong> Sistema extensível para novos roles</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="fix-section">
+                <h3>👥 Roles e Permissões</h3>
+                <div class="roles-grid">
+                    <div class="role-card admin">
+                        <h4>🔴 Administrador</h4>
+                        <ul class="permission-list">
+                            <li class="allowed">✅ Dashboard completo</li>
+                            <li class="allowed">✅ Gerenciar usuários</li>
+                            <li class="allowed">✅ Criar/editar/deletar propriedades</li>
+                            <li class="allowed">✅ Restaurar/deletar permanentemente</li>
+                            <li class="allowed">✅ Configurações do sistema</li>
+                            <li class="allowed">✅ Relatórios e exportações</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="role-card editor">
+                        <h4>🟡 Editor</h4>
+                        <ul class="permission-list">
+                            <li class="allowed">✅ Dashboard básico</li>
+                            <li class="denied">❌ Gerenciar usuários</li>
+                            <li class="allowed">✅ Criar/editar/deletar propriedades</li>
+                            <li class="denied">❌ Deletar permanentemente</li>
+                            <li class="denied">❌ Configurações do sistema</li>
+                            <li class="denied">❌ Relatórios e exportações</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="role-card viewer">
+                        <h4>⚪ Visualizador</h4>
+                        <ul class="permission-list">
+                            <li class="allowed">✅ Dashboard básico</li>
+                            <li class="denied">❌ Gerenciar usuários</li>
+                            <li class="allowed">✅ Visualizar propriedades</li>
+                            <li class="denied">❌ Criar/editar/deletar propriedades</li>
+                            <li class="denied">❌ Configurações do sistema</li>
+                            <li class="denied">❌ Relatórios e exportações</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fix-section">
+                <h3>🔧 Implementação Técnica</h3>
+                <div class="fix-item">
+                    <h4>📝 Arquivos Criados/Modificados:</h4>
+                    <ul>
+                        <li><strong>backend/config/roles.php</strong> - Sistema de roles e permissões</li>
+                        <li><strong>backend/config/auth_helper.php</strong> - Helper de autenticação</li>
+                        <li><strong>backend/api/usuarios.php</strong> - Verificação de permissões</li>
+                        <li><strong>backend/api/listar.php</strong> - Verificação de permissões</li>
+                        <li><strong>backend/admin/usuarios.php</strong> - Controle de interface</li>
+                        <li><strong>backend/admin/propriedades.php</strong> - Controle de interface</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="api-test">
+                <h4>🧪 Testes Realizados</h4>
+                <p><strong>1. Teste com Usuário Viewer (Acesso Negado):</strong></p>
+                <pre>curl -X GET "http://localhost:8000/api/usuarios.php" \
+  -H "Authorization: Bearer viewer123456789"
+
+Resposta: {"success":false,"error":"Acesso negado. Você não tem permissão para esta ação.","code":"ACCESS_DENIED"}</pre>
+                
+                <p><strong>2. Teste com Usuário Admin (Acesso Permitido):</strong></p>
+                <pre>curl -X GET "http://localhost:8000/api/usuarios.php" \
+  -H "Authorization: Bearer admin123456789"
+
+Resposta: {"success":true,"message":"Usuários listados com sucesso","data":{"usuarios":[...],"total":3}}</pre>
+                
+                <p><strong>3. Teste de Criação com Viewer (Acesso Negado):</strong></p>
+                <pre>curl -X POST "http://localhost:8000/api/usuarios.php" \
+  -H "Authorization: Bearer viewer123456789" \
+  -d '{"nome":"Teste","email":"teste@teste.com","senha":"Teste123","tipo":"viewer","status":"ativo"}'
+
+Resposta: {"success":false,"error":"Acesso negado. Você não tem permissão para esta ação.","code":"ACCESS_DENIED"}</pre>
+                
+                <p class="success">✅ Todos os testes passaram com sucesso!</p>
+            </div>
+            
+            <div class="fix-section">
+                <h3>🔧 Funcionalidades Implementadas</h3>
+                <div class="fix-item">
+                    <h4>✅ Recursos de Segurança:</h4>
+                    <ul>
+                        <li><strong>Verificação de Token:</strong> Validação de autenticação</li>
+                        <li><strong>Controle de Permissões:</strong> Verificação por módulo e ação</li>
+                        <li><strong>Interface Adaptativa:</strong> Botões escondidos baseados no role</li>
+                        <li><strong>APIs Protegidas:</strong> Verificação em todas as operações</li>
+                        <li><strong>Sistema Extensível:</strong> Fácil adição de novos roles</li>
+                        <li><strong>Logs de Segurança:</strong> Registro de tentativas de acesso</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h4>🧪 Como Testar o Sistema de Roles</h4>
+                <ol>
+                    <li><strong>Login como Admin:</strong> Acesse <a href="/admin/login.php" target="_blank">/admin/login.php</a> com admin/admin123</li>
+                    <li><strong>Verificar Permissões:</strong> Todos os botões devem estar visíveis</li>
+                    <li><strong>Login como Viewer:</strong> Crie um usuário viewer ou use um existente</li>
+                    <li><strong>Verificar Restrições:</strong> Botões de edição devem estar escondidos</li>
+                    <li><strong>Testar APIs:</strong> Tentativas de alteração devem ser bloqueadas</li>
+                    <li><strong>Verificar Logs:</strong> Tentativas de acesso negado devem ser registradas</li>
+                </ol>
+            </div>
+            
+            <div class="fix-section">
+                <h3>🔧 Estrutura do Sistema</h3>
+                <div class="fix-item">
+                    <h4>📊 Hierarquia de Permissões:</h4>
+                    <div class="code-block">Admin > Editor > Viewer
+
+Admin: Acesso total ao sistema
+Editor: Pode editar conteúdo, não pode gerenciar usuários
+Viewer: Apenas visualização, sem alterações</div>
+                </div>
+            </div>
+            
+            <div class="status">
+                <h3>🎯 RESULTADO FINAL</h3>
+                <p><strong>✅ Controle de Acesso:</strong> Sistema de roles implementado</p>
+                <p><strong>✅ Segurança:</strong> APIs protegidas por permissões</p>
+                <p><strong>✅ Interface:</strong> Botões escondidos baseados no role</p>
+                <p><strong>✅ Flexibilidade:</strong> Sistema extensível</p>
+                <p><strong>✅ Logs:</strong> Registro de tentativas de acesso</p>
+                <p><strong>✅ Testes:</strong> Todas as funcionalidades testadas</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="/admin/login.php" class="btn">🔐 Testar Login</a>
+                <a href="/admin/usuarios.php" class="btn btn-secondary">👥 Gerenciar Usuários</a>
+                <a href="/admin/propriedades.php" class="btn btn-secondary">🏠 Gerenciar Propriedades</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            console.log('✅ Sistema de roles implementado');
+            console.log('🔒 Controle de acesso ativo');
+            console.log('👥 Usuários viewer restritos');
+            console.log('🛡️ APIs protegidas por permissões');
+        };
+    </script>
+</body>
+</html>

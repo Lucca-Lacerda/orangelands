@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orange Lands USA — Terrenos na Flórida</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="version" content="2.0">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#f97316">
+    <meta name="description" content="Especialistas em terrenos na Flórida, prontos para encontrar o terreno perfeito para você.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <style>
+      #map{height:520px}
+      @media (max-width: 768px) {
+        #map{height:400px}
+      }
+      .marker-cluster {
+        background-color: rgba(249, 115, 22, 0.8);
+        border: 2px solid #f97316;
+        border-radius: 50%;
+        color: white;
+        height: 40px;
+        line-height: 37px;
+        text-align: center;
+        width: 40px;
+        font-weight: bold;
+      }
+      .marker-cluster:hover {
+        background-color: rgba(249, 115, 22, 1);
+      }
+      .loading-spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #f97316;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Scrollbar personalizado */
+      .scrollbar-thin {
+        scrollbar-width: thin;
+      }
+      
+      .scrollbar-thumb-orange-300::-webkit-scrollbar-thumb {
+        background-color: #fdba74;
+        border-radius: 6px;
+      }
+      
+      .scrollbar-track-gray-100::-webkit-scrollbar-track {
+        background-color: #f3f4f6;
+        border-radius: 6px;
+      }
+      
+      .scrollbar-thin::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: #fdba74;
+        border-radius: 6px;
+      }
+      
+      .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background-color: #f97316;
+      }
+      
+      .scrollbar-thin::-webkit-scrollbar-track {
+        background-color: #f3f4f6;
+        border-radius: 6px;
+      }
+      .property-card {
+        transition: all 0.2s ease-in-out;
+      }
+      .property-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      }
+      .map-controls {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 100;
+        background: white;
+        border-radius: 8px;
+        padding: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+      .map-controls button {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+        padding: 6px 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        background: white;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s;
+      }
+      .map-controls button:hover {
+        background: #f97316;
+        color: white;
+        border-color: #f97316;
+      }
+      .map-controls button:last-child {
+        margin-bottom: 0;
+      }
+      
+      /* Garantir que o mapa não apareça por cima do conteúdo */
+      #map {
+        z-index: 1;
+        position: relative;
+      }
+      
+      /* Garantir que o modal apareça por cima de tudo */
+      #salesModal {
+        z-index: 9999 !important;
+      }
+      
+      /* Garantir que as páginas de propriedades apareçam por cima do mapa */
+      .property-page {
+        z-index: 1000;
+        position: relative;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- HEADER with proper logo placement -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 font-bold text-xl"><img src="assets/logo.png" alt="Orange Lands USA" class="h-8 w-8 object-contain"><span>Orange Lands USA</span></a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#terrenos" class="hover:text-orange-600">Terrenos</a>
+          <a href="#mapa" class="hover:text-orange-600">Mapa</a>
+          <a href="#leilao" class="hover:text-orange-600">Representação em Leilão</a>
+          <a href="#contato" class="hover:text-orange-600">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO using logo without cropping -->
+    <section class="bg-gradient-to-b from-orange-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-4xl font-extrabold">Encontre seu terreno ideal</h1>
+<p class="mt-3 text-lg text-gray-700">  Especialistas em toda a Flórida, prontos para encontrar o terreno perfeito para você.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#terrenos" class="px-5 py-3 rounded-xl bg-orange-600 text-white font-medium">Ver terrenos</a>
+            <a href="#mapa" class="px-5 py-3 rounded-xl border font-medium">Ver mapa</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-[4/3] rounded-3xl shadow-xl ring-1 ring-gray-200 overflow-hidden bg-white"><img src="assets/logo.png" alt="Orange Lands USA" class="w-full h-full object-cover"></div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="terrenos" class="max-w-7xl mx-auto px-4 py-12">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-3xl font-bold">Terrenos à venda</h2>
+          <div class="text-sm text-gray-600">
+            <span id="propertiesCount">0</span> propriedades disponíveis
+          </div>
+        </div>
+        
+        <!-- Container com scroll limitado a 9 propriedades -->
+        <div class="relative">
+          <div id="propertiesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-h-[800px] overflow-y-auto scrollbar-thin scrollbar-thumb-orange-300 scrollbar-track-gray-100 pr-2">
+            <!-- Propriedades serão carregadas aqui -->
+          </div>
+          
+          <!-- Indicador de scroll -->
+          <div id="scrollIndicator" class="absolute bottom-0 left-1/2 transform -translate-x-1/2 bg-white px-4 py-2 rounded-full shadow-lg border border-orange-200 text-sm text-orange-600 font-medium hidden">
+            <div class="flex items-center gap-2">
+              <span>↑</span>
+              <span>Role para ver mais propriedades</span>
+              <span>↑</span>
+            </div>
+          </div>
+          
+          <!-- Contador de propriedades visíveis -->
+          <div id="visibleCount" class="absolute top-2 right-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-medium hidden">
+            <span id="visibleNumber">9</span> de <span id="totalNumber">0</span> propriedades
+          </div>
+        </div>
+        
+        <!-- Botão para ver todas as propriedades -->
+        <div class="text-center mt-6">
+          <button id="viewAllBtn" class="px-6 py-3 bg-orange-600 text-white font-medium rounded-xl hover:bg-orange-700 transition-colors hidden">
+            Ver Todas as Propriedades
+          </button>
+        </div>
+      </section>
+
+      <section id="mapa" class="bg-white border-y">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+          <!-- Título atualizado -->
+          <h2 class="text-3xl font-bold">Mapa dos Terrenos</h2>
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <aside class="order-2 lg:order-1">
+              <div class="mb-4">
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="loading-spinner" id="loadingSpinner"></div>
+                  <span class="text-sm text-gray-600">Carregando propriedades...</span>
+                </div>
+                <div class="flex gap-2 mb-3">
+                  <button id="filterAll" class="px-3 py-1.5 rounded-lg bg-orange-600 text-white text-sm">Todos</button>
+                  <button id="filterInterlachen" class="px-3 py-1.5 rounded-lg border text-sm hover:bg-orange-50">Interlachen</button>
+                  <button id="filterSebring" class="px-3 py-1.5 rounded-lg border text-sm hover:bg-orange-50">Sebring</button>
+                  <button id="filterOther" class="px-3 py-1.5 rounded-lg border text-sm hover:bg-orange-50">Outros</button>
+                </div>
+              </div>
+              <div id="mapList" class="h-[400px] lg:h-[520px] overflow-y-auto pr-2 space-y-3"></div>
+            </aside>
+            <div class="order-1 lg:order-2 relative">
+              <div id="map" class="rounded-3xl shadow ring-1 ring-gray-200"></div>
+              <div class="map-controls">
+                <button id="fitBounds">Ajustar vista</button>
+                <button id="clearMarkers">Limpar marcadores</button>
+                <button id="toggleClusters">Alternar clusters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="leilao" class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="md:col-span-2">
+            <h2 class="text-2xl md:text-3xl font-bold">Representação em Leilão</h2>
+            <p class="text-gray-700 mt-3">
+              Acompanhamos todo o processo: cadastro no condado, análise de dívidas, estratégia de lances,
+              pagamento e registro do título (<em>recording</em>). Em cada leilão selecionamos de
+              <strong>15 a 20</strong> boas oportunidades após visita técnica.
+            </p>
+            <div class="mt-6 grid sm:grid-cols-2 gap-6">
+              <div class="p-5 rounded-2xl border bg-white">
+                <h3 class="font-semibold">Investimento do serviço</h3>
+                <ul class="mt-3 text-sm text-gray-700 space-y-1">
+                  <li>• Taxa de serviço: <strong>US$ 497</strong></li>
+                  <li>• 1º terreno arrematado: <strong>US$ 1.250</strong></li>
+                  <li>• A partir do 2º terreno: <strong>US$ 1.000</strong> cada</li>
+                </ul>
+                <p class="mt-3 text-sm text-gray-600">Valores de terrenos a partir de <strong>US$ 5.000</strong>.</p>
+              </div>
+              <div class="p-5 rounded-2xl border bg-white">
+                <h3 class="font-semibold">Como funciona</h3>
+                <ol class="mt-3 text-sm text-gray-700 list-decimal pl-5 space-y-1">
+                  <li>Briefing do seu objetivo (investir / construir).</li>
+                  <li>Due diligence e shortlist de lotes.</li>
+                  <li>Cadastro no condado e estratégia de lances.</li>
+                  <li>Lance vencedor e pagamento.</li>
+                  <li>Registro do título e entrega da documentação.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-1">
+            <div class="p-6 rounded-2xl bg-orange-50 border border-orange-100">
+              <h3 class="font-semibold text-orange-800">Pronto para começar?</h3>
+              <p class="mt-2 text-sm text-orange-900">Peça uma análise gratuita do seu perfil e receba as próximas oportunidades de leilão.</p>
+              <div class="mt-4 flex flex-col gap-2">
+                <a href="#contato" class="px-4 py-2.5 rounded-xl bg-orange-600 text-white text-center font-medium hover:bg-orange-700">Solicitar representação</a>
+                <a target="_blank" rel="noopener" href="https://wa.me/14074210074" class="px-4 py-2.5 rounded-xl border border-orange-300 text-orange-800 text-center font-medium hover:bg-orange-100">Falar no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="bg-white border-t">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+          <h2 class="text-2xl md:text-3xl font-bold">Fale com a Orange Lands USA</h2>
+          <form action="https://formspree.io/f/mayvzbqk" method="POST" class="mt-6 grid sm:grid-cols-2 gap-4">
+            <input required name="nome" placeholder="Seu nome" class="px-4 py-3 rounded-xl border" />
+            <input required type="email" name="email" placeholder="Seu e-mail" class="px-4 py-3 rounded-xl border" />
+            <input name="telefone" placeholder="Telefone / WhatsApp" class="px-4 py-3 rounded-xl border sm:col-span-2" />
+            <textarea required name="mensagem" rows="4" placeholder="Como podemos ajudar?" class="px-4 py-3 rounded-xl border sm:col-span-2"></textarea>
+            <button class="px-5 py-3 rounded-xl bg-orange-600 text-white font-medium hover:bg-orange-700 sm:w-max">Enviar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+
+
+    <footer class="py-10 text-center text-sm text-gray-600">
+      <div class="max-w-7xl mx-auto px-4">
+        <p>© 2025 Orange Lands USA — Sebring, FL</p>
+      </div>
+    </footer>
+
+    <script>
+      let PROPERTIES = []; // Será carregado do backend
+      const BACKEND_URL = 'https://orangelands.com/backend'; // URL do backend
+
+      const REGION = { 'Sebring':'Sun \`n Lake, infraestrutura completa.', 'Lake Placid':'Muitos lagos, bairros tranquilos.', 'Interlachen':'Expansão no condado de Putnam.', 'Satsuma':'Próxima ao St. Johns River.', 'Crescent City':'Entre lagos e o rio.', 'Georgetown':'Perto do Lake George.' };
+      function regionText(address) { for (const k in REGION) { if(address.toLowerCase().includes(k.toLowerCase())) return REGION[k]; } return 'Região residencial tranquila da Flórida.'; }
+
+      // Função para carregar propriedades do backend
+      async function carregarPropriedades() {
+        try {
+          console.log('🔄 Carregando propriedades do backend...');
+          const response = await fetch(`${BACKEND_URL}/api/listar-publico.php?t=${Date.now()}`);
+          const data = await response.json();
+          
+          if (data.success) {
+            console.log('✅ Dados recebidos do backend:', data.data.propriedades);
+            // Converter dados do backend para formato do frontend
+            PROPERTIES = data.data.propriedades.map(prop => ({
+              title: prop.titulo,
+              address: prop.endereco,
+              parcel: prop.parcel,
+              acres: prop.acres.toString(),
+              price: prop.preco_formatado,
+              note: `${prop.endereco.split(',')[1]?.trim() || 'Flórida'} — lote residencial`,
+              image: prop.imagem_url ? prop.imagem_url : `assets/terreno${Math.floor(Math.random() * 10) + 1}.jpeg`,
+              id: prop.id,
+              slug: prop.slug
+            }));
+            
+            console.log('🎯 Propriedades convertidas:', PROPERTIES);
+            renderizarPropriedades();
+            renderizarMapa();
+          } else {
+            console.error('❌ Erro ao carregar propriedades:', data.error);
+            // Fallback para dados estáticos em caso de erro
+            carregarDadosEstaticos();
+          }
+        } catch (error) {
+          console.error('❌ Erro de conexão com backend:', error);
+          // Fallback para dados estáticos em caso de erro
+          carregarDadosEstaticos();
+        }
+      }
+
+      // Função para carregar dados estáticos (fallback)
+      function carregarDadosEstaticos() {
+        PROPERTIES = [
+          {"title": "324 Sandpiper St", "address": "324 Sandpiper St, Lake Placid, FL 33852", "parcel": "C-20-36-30-140-0180-0170", "acres": "0.52", "price": "$15,500", "note": "Lake Placid — lote residencial", "image": "assets/terreno1.jpeg"},
+          {"title": "Caribbean St (Interlachen)", "address": "Caribbean St, Interlachen, FL 32148", "parcel": "18-10-24-4074-0450-0260", "acres": "0.23", "price": "$10,500", "note": "Interlachen — lote residencial", "image": "assets/terreno2.jpeg"},
+          {"title": "Easy Ln", "address": "Easy Ln, Crescent City, FL 32189", "parcel": "13-11-26-8244-0300-0200", "acres": "0.37", "price": "$5,500", "note": "Crescent City — lote residencial", "image": "assets/terreno3.jpeg"},
+          {"title": "408 Mourning Dove Rd", "address": "408 Mourning Dove Rd, Satsuma, FL 32189", "parcel": "12-11-26-8240-0120-0050", "acres": "0.23", "price": "$11,000", "note": "Satsuma — lote residencial", "image": "assets/terreno4.jpeg"},
+          {"title": "Adrian Ave (Interlachen)", "address": "Adrian Ave, Interlachen, FL 32148", "parcel": "09-10-24-4068-0480-0190", "acres": "0.24", "price": "$12,500", "note": "Interlachen — lote residencial", "image": "assets/terreno5.jpeg"},
+          {"title": "5142 Pueblo Ave", "address": "5142 Pueblo Ave, Sebring, FL 33872", "parcel": "C-04-34-28-080-1080-0100", "acres": "0.23", "price": "$17,500", "note": "Sebring — Sun 'n Lake", "image": "assets/terreno6.jpeg"},
+          {"title": "Lake Lucy Cir (Interlachen)", "address": "Lake Lucy Cir, Interlachen, FL 32148", "parcel": "07-10-24-4211-0040-0140", "acres": "0.26", "price": "$10,900", "note": "Interlachen — lote residencial", "image": "assets/terreno8.jpeg"},
+          {"title": "Delta Ct (Interlachen)", "address": "Delta Ct, Interlachen, FL 32148", "parcel": "08-10-24-4215-0340-0440", "acres": "0.26", "price": "$10,900", "note": "Interlachen — lote residencial", "image": "assets/terreno9.jpeg"},
+          {"title": "123 Roebuck St", "address": "123 Roebuck St, Georgetown, FL 32139", "parcel": "06-13-27-4910-0060-0440", "acres": "0.23", "price": "$10,900", "note": "Georgetown — lote residencial", "image": "assets/terreno10.jpeg"}
+        ];
+        renderizarPropriedades();
+        renderizarMapa();
+      }
+
+      // Função para renderizar propriedades
+      function renderizarPropriedades() {
+        const grid = document.getElementById('propertiesGrid');
+        const propertiesCount = document.getElementById('propertiesCount');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const viewAllBtn = document.getElementById('viewAllBtn');
+        
+        grid.innerHTML = ''; // Limpar grid existente
+        
+        // Atualizar contador de propriedades
+        propertiesCount.textContent = PROPERTIES.length;
+        
+        // Atualizar contador total
+        document.getElementById('totalNumber').textContent = PROPERTIES.length;
+        
+        // Mostrar indicador de scroll se houver mais de 9 propriedades
+        if (PROPERTIES.length > 9) {
+          scrollIndicator.classList.remove('hidden');
+          viewAllBtn.classList.remove('hidden');
+          document.getElementById('visibleCount').classList.remove('hidden');
+        } else {
+          scrollIndicator.classList.add('hidden');
+          viewAllBtn.classList.add('hidden');
+          document.getElementById('visibleCount').classList.add('hidden');
+        }
+        
+        // Intersection Observer for lazy loading images
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.remove('opacity-0');
+              observer.unobserve(img);
+            }
+          });
+        });
+
+        // Renderizar todas as propriedades (o scroll será controlado pelo CSS)
+        PROPERTIES.forEach((p, idx) => {
+          console.log('Renderizando propriedade:', p);
+          const card = document.createElement('article');
+          card.className = 'property-card rounded-2xl border bg-white p-5 shadow-sm ring-1 ring-gray-100 flex flex-col';
+          
+          const img = p.image ? `
+            <img data-src="${p.image}" 
+                 alt="${p.title}" 
+                 class="w-full h-40 object-cover rounded-lg mb-3 opacity-0 transition-opacity duration-300"
+                 loading="lazy"
+                 onerror="this.style.display='none'"
+            />` : '';
+          
+          card.innerHTML = `
+            <div class="flex-1">${img}
+              <h3 class="text-lg font-semibold">${p.title}</h3>
+              <p class="text-sm text-gray-700 mt-1">${p.address}</p>
+              <p class="text-xs text-gray-500 mt-1">Parcel: ${p.parcel}</p>
+              <p class="text-xs text-gray-500 mt-1">Acres: <strong>${p.acres}</strong> • Preço: <strong>${p.price}</strong></p>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button data-idx="${idx}" class="descBtnCard px-3 py-2 rounded-lg bg-orange-600 text-white text-sm hover:bg-orange-700 transition-colors duration-200">Descrição</button>
+              <button data-idx="${idx}" class="sellBtnCard px-3 py-2 rounded-lg bg-green-600 text-white text-sm hover:bg-green-700 transition-colors duration-200">Comprar Terreno</button>
+            </div>`;
+          
+          grid.appendChild(card);
+          
+          // Observe images for lazy loading
+          const imgElement = card.querySelector('img');
+          if (imgElement) {
+            imageObserver.observe(imgElement);
+          }
+        });
+        
+        // Observer para contar propriedades visíveis
+        const visibilityObserver = new IntersectionObserver((entries) => {
+          let visibleCount = 0;
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              visibleCount++;
+            }
+          });
+          
+          // Atualizar contador de propriedades visíveis
+          const visibleNumber = document.getElementById('visibleNumber');
+          if (visibleNumber) {
+            visibleNumber.textContent = Math.min(visibleCount, PROPERTIES.length);
+          }
+        }, {
+          threshold: 0.5 // Considerar visível quando 50% do elemento estiver na tela
+        });
+        
+        // Observar todas as propriedades para contagem
+        setTimeout(() => {
+          const propertyCards = grid.querySelectorAll('.property-card');
+          propertyCards.forEach(card => {
+            visibilityObserver.observe(card);
+          });
+        }, 100);
+        
+        // Adicionar funcionalidade ao botão "Ver Todas as Propriedades"
+        viewAllBtn.onclick = function() {
+          // Remover limite de altura para mostrar todas as propriedades
+          grid.style.maxHeight = 'none';
+          grid.style.overflow = 'visible';
+          scrollIndicator.classList.add('hidden');
+          viewAllBtn.classList.add('hidden');
+          document.getElementById('visibleCount').classList.add('hidden');
+          
+          // Adicionar botão para voltar ao modo scroll
+          const backToScrollBtn = document.createElement('button');
+          backToScrollBtn.className = 'px-6 py-3 bg-gray-600 text-white font-medium rounded-xl hover:bg-gray-700 transition-colors mt-4';
+          backToScrollBtn.textContent = 'Voltar ao Modo Scroll';
+          backToScrollBtn.onclick = function() {
+            grid.style.maxHeight = '800px';
+            grid.style.overflow = 'auto';
+            scrollIndicator.classList.remove('hidden');
+            viewAllBtn.classList.remove('hidden');
+            document.getElementById('visibleCount').classList.remove('hidden');
+            backToScrollBtn.remove();
+          };
+          
+          viewAllBtn.parentNode.appendChild(backToScrollBtn);
+        };
+      }
+
+      // Add event listeners for description buttons in cards
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('descBtnCard')) {
+          const idx = parseInt(e.target.getAttribute('data-idx'));
+          const property = PROPERTIES[idx];
+          
+          // Se a propriedade tem slug, usar página dinâmica
+          if (property.slug) {
+            window.location.href = 'properties/' + property.slug + '.html';
+          } else {
+            // Fallback para propriedades antigas
+            const propertyId = getPropertyId(property.title);
+            window.location.href = 'properties/' + propertyId + '.html';
+          }
+        }
+        
+        // Add event listeners for buy buttons in cards
+        if (e.target.classList.contains('sellBtnCard')) {
+          const idx = parseInt(e.target.getAttribute('data-idx'));
+          const property = PROPERTIES[idx];
+          openSalesModal(property);
+        }
+      });
+
+      // Função para renderizar mapa
+      function renderizarMapa() {
+        // Limpar mapa existente
+        if (window.propertyMap) {
+          window.propertyMap.remove();
+        }
+        
+        const map = L.map('map');
+        window.propertyMap = map;
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { 
+          maxZoom: 19,
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        map.setView([29.4, -81.8], 7);
+
+        // Cache for geocoded coordinates
+        const coordinateCache = new Map();
+        
+        // Marker cluster group for better performance
+      const markerClusterGroup = L.markerClusterGroup({
+        chunkedLoading: true,
+        maxClusterRadius: 80,
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        zoomToBoundsOnClick: true,
+        iconCreateFunction: function(cluster) {
+          const count = cluster.getChildCount();
+          return L.divIcon({
+            html: `<div><span>${count}</span></div>`,
+            className: 'marker-cluster',
+            iconSize: L.point(40, 40)
+          });
+        }
+      });
+      map.addLayer(markerClusterGroup);
+
+      const CITY_FALLBACK = [
+        { name: 'Sebring', lat: 27.495, lon: -81.441 },
+        { name: 'Lake Placid', lat: 27.295, lon: -81.370 },
+        { name: 'Interlachen', lat: 29.623, lon: -81.889 },
+        { name: 'Crescent City', lat: 29.442, lon: -81.510 },
+        { name: 'Satsuma', lat: 29.543, lon: -81.611 },
+        { name: 'Georgetown', lat: 29.391, lon: -81.627 }
+      ];
+
+      function fallbackCoords(address) { 
+        for (const c of CITY_FALLBACK) { 
+          if (address.toLowerCase().includes(c.name.toLowerCase())) return [c.lat, c.lon]; 
+        } 
+        return null; 
+      }
+
+      // Debounced geocoding function
+      let geocodingQueue = [];
+      let isGeocoding = false;
+
+      async function processGeocodingQueue() {
+        if (isGeocoding || geocodingQueue.length === 0) return;
+        
+        isGeocoding = true;
+        const batch = geocodingQueue.splice(0, 3); // Process 3 at a time
+        
+        for (const item of batch) {
+          try {
+            const coords = await geocodeAddress(item.address);
+            item.resolve(coords);
+          } catch (error) {
+            item.resolve(null);
+          }
+          await new Promise(resolve => setTimeout(resolve, 200)); // Rate limiting
+        }
+        
+        isGeocoding = false;
+        
+        if (geocodingQueue.length > 0) {
+          setTimeout(processGeocodingQueue, 100);
+        }
+      }
+
+      async function geocodeAddress(addr) {
+        // Check cache first
+        if (coordinateCache.has(addr)) {
+          return coordinateCache.get(addr);
+        }
+
+        try {
+          const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(addr)}&limit=1`);
+          const data = await response.json();
+          
+          if (data && data[0]) {
+            const coords = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
+            coordinateCache.set(addr, coords);
+            return coords;
+          }
+        } catch (error) {
+          console.warn('Geocoding failed for:', addr, error);
+        }
+        
+        return null;
+      }
+
+      function queueGeocoding(address) {
+        return new Promise((resolve) => {
+          geocodingQueue.push({ address, resolve });
+          processGeocodingQueue();
+        });
+      }
+
+      const markers = [];
+      const propertyElements = [];
+
+      // Lazy loading of markers
+      async function loadMarkers() {
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const bounds = L.latLngBounds();
+        
+        for (let i = 0; i < PROPERTIES.length; i++) {
+          const p = PROPERTIES[i];
+          
+          // Use cached coordinates or fallback
+          let coords = coordinateCache.get(p.address) || fallbackCoords(p.address);
+          
+          if (!coords) {
+            coords = await queueGeocoding(p.address);
+          }
+          
+          if (coords) {
+            const marker = L.marker(coords).bindPopup(`
+              <div class="p-2">
+                <strong class="text-orange-600">${p.title}</strong><br/>
+                <span class="text-sm">${p.address}</span><br/>
+                <span class="text-xs text-gray-600">Preço: ${p.price}</span>
+              </div>
+            `);
+            
+            markers.push(marker);
+            markerClusterGroup.addLayer(marker);
+            bounds.extend(coords);
+            
+            // Update loading progress
+            loadingSpinner.style.display = 'none';
+          } else {
+            markers.push(null);
+          }
+          
+          // Small delay to prevent blocking
+          if (i % 3 === 0) {
+            await new Promise(resolve => setTimeout(resolve, 50));
+          }
+        }
+        
+        if (bounds.isValid()) {
+          map.fitBounds(bounds.pad(0.2));
+        }
+        
+        // Hide loading spinner
+        loadingSpinner.style.display = 'none';
+        
+        // Render property list
+        renderPropertyList();
+        setupEventListeners();
+      }
+
+      // Render property list with lazy loading
+      function renderPropertyList() {
+        const list = document.getElementById('mapList');
+        list.innerHTML = '';
+        
+        PROPERTIES.forEach((p, idx) => {
+          const item = document.createElement('div');
+          item.className = 'property-card p-4 rounded-xl border bg-white flex gap-3 hover:ring-1 hover:ring-orange-200 cursor-pointer';
+          item.setAttribute('data-index', idx);
+          
+          item.innerHTML = `
+            <img src="${p.image}" class="w-16 h-16 object-cover rounded-lg" alt="${p.title}" loading="lazy">
+            <div class="min-w-0 flex-1">
+              <div class="font-medium text-sm truncate">${p.title}</div>
+              <div class="text-xs text-gray-600 truncate">${p.address}</div>
+              <div class="mt-2 flex gap-2">
+                <button data-i="${idx}" class="focusBtn px-2.5 py-1.5 rounded-lg border text-xs hover:bg-orange-50">Ver no mapa</button>
+                <button data-idx="${idx}" class="descBtn px-2.5 py-1.5 rounded-lg bg-orange-600 text-white text-xs hover:bg-orange-700">Descrição</button>
+                <button data-idx="${idx}" class="sellBtn px-2.5 py-1.5 rounded-lg bg-green-600 text-white text-xs hover:bg-green-700">Comprar</button>
+              </div>
+            </div>`;
+          
+          list.appendChild(item);
+          propertyElements.push(item);
+        });
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Focus buttons
+        document.querySelectorAll('.focusBtn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const i = parseInt(e.currentTarget.getAttribute('data-i'));
+            const marker = markers[i];
+            if (marker) { 
+              map.setView(marker.getLatLng(), 15); 
+              marker.openPopup(); 
+            }
+          });
+        });
+
+        // Description buttons
+        document.querySelectorAll('.descBtn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(e.currentTarget.getAttribute('data-idx'));
+            const property = PROPERTIES[idx];
+            const propertyId = getPropertyId(property.title);
+            console.log('DEBUG: Property title:', property.title);
+            console.log('DEBUG: Property ID:', propertyId);
+            console.log('DEBUG: Full URL:', 'properties/' + propertyId + '.html');
+            window.location.href = 'properties/' + propertyId + '.html';
+          });
+        });
+        
+        // Buy buttons
+        document.querySelectorAll('.sellBtn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(e.currentTarget.getAttribute('data-idx'));
+            const property = PROPERTIES[idx];
+            openSalesModal(property);
+          });
+        });
+
+        // Property card clicks
+        propertyElements.forEach((element, idx) => {
+          element.addEventListener('click', () => {
+            const marker = markers[idx];
+            if (marker) {
+              map.setView(marker.getLatLng(), 15);
+              marker.openPopup();
+            }
+          });
+        });
+      }
+
+      // Filter functionality
+      function filterProperties(filter) {
+        const buttons = document.querySelectorAll('#filterAll, #filterInterlachen, #filterSebring, #filterOther');
+        buttons.forEach(btn => {
+          btn.classList.remove('bg-orange-600', 'text-white');
+          btn.classList.add('border');
+        });
+        
+        document.getElementById(filter).classList.remove('border');
+        document.getElementById(filter).classList.add('bg-orange-600', 'text-white');
+        
+        const filteredProperties = PROPERTIES.filter((p, idx) => {
+          if (filter === 'filterAll') return true;
+          if (filter === 'filterInterlachen') return p.address.includes('Interlachen');
+          if (filter === 'filterSebring') return p.address.includes('Sebring');
+          if (filter === 'filterOther') return !p.address.includes('Interlachen') && !p.address.includes('Sebring');
+        });
+        
+        // Update list
+        const list = document.getElementById('mapList');
+        list.innerHTML = '';
+        
+        filteredProperties.forEach((p, idx) => {
+          const originalIdx = PROPERTIES.indexOf(p);
+          const item = document.createElement('div');
+          item.className = 'property-card p-4 rounded-xl border bg-white flex gap-3 hover:ring-1 hover:ring-orange-200 cursor-pointer';
+          
+          item.innerHTML = `
+            <img src="${p.image}" class="w-16 h-16 object-cover rounded-lg" alt="${p.title}" loading="lazy">
+            <div class="min-w-0 flex-1">
+              <div class="font-medium text-sm truncate">${p.title}</div>
+              <div class="div class="text-xs text-gray-600 truncate">${p.address}</div>
+              <div class="mt-2 flex gap-2">
+                <button data-i="${originalIdx}" class="focusBtn px-2.5 py-1.5 rounded-lg border text-xs hover:bg-orange-50">Ver no mapa</button>
+                <button data-idx="${originalIdx}" class="descBtn px-2.5 py-1.5 rounded-lg bg-orange-600 text-white text-xs hover:bg-orange-700">Descrição</button>
+                <button data-idx="${originalIdx}" class="sellBtn px-2.5 py-1.5 rounded-lg bg-green-600 text-white text-xs hover:bg-green-700">Comprar</button>
+              </div>
+            </div>`;
+          
+          list.appendChild(item);
+        });
+        
+        // Re-attach event listeners
+        setupEventListeners();
+      }
+
+      // Map controls
+      document.getElementById('fitBounds').addEventListener('click', () => {
+        const bounds = L.latLngBounds();
+        markers.forEach(marker => {
+          if (marker) bounds.extend(marker.getLatLng());
+        });
+        if (bounds.isValid()) map.fitBounds(bounds.pad(0.2));
+      });
+
+      document.getElementById('clearMarkers').addEventListener('click', () => {
+        markerClusterGroup.clearLayers();
+        markers.length = 0;
+      });
+
+      document.getElementById('toggleClusters').addEventListener('click', () => {
+        if (map.hasLayer(markerClusterGroup)) {
+          map.removeLayer(markerClusterGroup);
+        } else {
+          map.addLayer(markerClusterGroup);
+        }
+      });
+
+      // Filter event listeners
+      document.getElementById('filterAll').addEventListener('click', () => filterProperties('filterAll'));
+      document.getElementById('filterInterlachen').addEventListener('click', () => filterProperties('filterInterlachen'));
+      document.getElementById('filterSebring').addEventListener('click', () => filterProperties('filterSebring'));
+      document.getElementById('filterOther').addEventListener('click', () => filterProperties('filterOther'));
+
+      // Initialize map
+      loadMarkers();
+      
+      // Fechar função renderizarMapa
+      }
+
+
+
+      // Performance optimizations
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          map.invalidateSize();
+        }, 250);
+      });
+
+      // Touch gestures for mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        const touchEndY = e.changedTouches[0].clientY;
+        const diffX = Math.abs(touchEndX - touchStartX);
+        const diffY = Math.abs(touchEndY - touchStartY);
+        
+        // Prevent accidental clicks during scroll
+        if (diffX > 10 || diffY > 10) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Preload critical images
+      const criticalImages = ['assets/logo.png', 'assets/hero-logo.png'];
+      criticalImages.forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+
+      // Service Worker registration for offline support
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(console.log);
+        });
+      }
+      
+      // Carregar propriedades do backend quando a página carregar
+      document.addEventListener('DOMContentLoaded', () => {
+        carregarPropriedades();
+      });
+      
+      // Sales Modal Functions
+      function openSalesModal(property) {
+        // Armazenar propriedade atual globalmente para contato
+        window.currentPropertyForContact = property;
+        
+        const modal = document.getElementById('salesModal');
+        const propertyInfo = document.getElementById('modalPropertyInfo');
+        
+        // Preencher informações da propriedade
+        propertyInfo.innerHTML = `
+          <h3 class="text-lg font-semibold text-gray-900">${property.title}</h3>
+          <p class="text-sm text-gray-600">${property.address}</p>
+          <p class="text-sm text-gray-600">Parcel: ${property.parcel} • Acres: ${property.acres}</p>
+        `;
+        
+        // Calcular valores para pagamento à vista
+        const originalPrice = parseFloat(property.price.replace(/[$,]/g, ''));
+        const discountAmount = originalPrice * 0.06;
+        const finalPrice = originalPrice - discountAmount;
+        
+        document.getElementById('originalPrice').textContent = `$${originalPrice.toLocaleString()}`;
+        document.getElementById('discountAmount').textContent = `-$${discountAmount.toLocaleString()}`;
+        document.getElementById('finalPrice').textContent = `$${finalPrice.toLocaleString()}`;
+        
+        // Calcular valores para financiamento
+        const downPayment = originalPrice * 0.20;
+        const financedAmount = originalPrice - downPayment;
+        const monthlyRate = 0.0899 / 12; // 8.99% ao ano / 12 meses
+        const numberOfPayments = 36; // 3 anos
+        
+        // Cálculo da parcela usando fórmula de financiamento
+        const monthlyPayment = (financedAmount * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / 
+                              (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
+        
+        document.getElementById('propertyPrice').textContent = `$${originalPrice.toLocaleString()}`;
+        document.getElementById('downPayment').textContent = `$${downPayment.toLocaleString()}`;
+        document.getElementById('financedAmount').textContent = `$${financedAmount.toLocaleString()}`;
+        document.getElementById('monthlyPayment').textContent = `$${monthlyPayment.toFixed(0)}`;
+        
+        // Mostrar modal
+        console.log('Abrindo modal...');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // Forçar z-index alto para o modal e baixo para o mapa
+        const mapElement = document.getElementById('map');
+        if (mapElement) {
+          mapElement.style.zIndex = '1';
+        }
+        
+        console.log('Modal aberto com sucesso');
+      }
+      
+      function closeSalesModal() {
+        console.log('Fechando modal...');
+        const modal = document.getElementById('salesModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = 'auto';
+          
+          // Restaurar z-index do mapa
+          const mapElement = document.getElementById('map');
+          if (mapElement) {
+            mapElement.style.zIndex = '1';
+          }
+          
+          console.log('Modal fechado com sucesso');
+        } else {
+          console.error('Modal não encontrado');
+        }
+      }
+      
+      // Event listeners para o modal
+      function setupModalEventListeners() {
+        document.getElementById('closeSalesModal').addEventListener('click', closeSalesModal);
+        
+        // Fechar modal ao clicar fora dele
+        document.getElementById('salesModal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) {
+            closeSalesModal();
+          }
+        });
+        
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeSalesModal();
+          }
+        });
+      }
+      
+      // Setup modal event listeners when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupModalEventListeners);
+      } else {
+        setupModalEventListeners();
+      }
+      
+      // Função para contatar consultor
+      function contactConsultant() {
+        // Fechar modal
+        closeSalesModal();
+        
+        // Scroll para seção de contato
+        const contactSection = document.getElementById('contato');
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+          
+          // Preencher mensagem pré-programada
+          setTimeout(() => {
+            const messageTextarea = document.querySelector('textarea[name="mensagem"]');
+            if (messageTextarea) {
+              const currentProperty = window.currentPropertyForContact;
+              if (currentProperty) {
+                messageTextarea.value = `Olá! Gostaria de saber mais sobre o terreno ${currentProperty.title} (${currentProperty.address}). 
+                
+Preço: ${currentProperty.price}
+Parcel: ${currentProperty.parcel}
+Acres: ${currentProperty.acres}
+
+Interesso-me pelas opções de pagamento à vista (com desconto de 6%) ou financiamento parcelado (20% entrada, 36x).
+
+Por favor, entre em contato para mais detalhes.`;
+                
+                // Focar no textarea
+                messageTextarea.focus();
+              }
+            }
+          }, 500);
+        }
+      }
+    </script>
+  <script>
+    // Helper functions for future use
+    function slugify(t) {
+      return t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    }
+    
+    // Function to get the correct property ID for file names
+    function getPropertyId(title) {
+      const propertyMap = {
+        '123 Roebuck St': '123-roebuck-st',
+        '324 Sandpiper St': '324-sandpiper-st',
+        '408 Mourning Dove Rd': '408-mourning-dove-rd',
+        '5142 Pueblo Ave': '5142-pueblo-ave',
+        'Adrian Ave, Interlachen': 'adrian-ave-interlachen',
+        'Caribbean St, Interlachen': 'caribbean-st-interlachen',
+        'Delta Ct, Interlachen': 'delta-ct-interlachen',
+        'Easy Ln': 'easy-ln',
+        'Lake Lucy Cir, Interlachen': 'lake-lucy-cir-interlachen'
+      };
+      return propertyMap[title] || slugify(title);
+    }
+    
+    // Optional: Redirect to property pages if needed
+    // Uncomment the code below if you want to redirect to individual property pages
+    /*
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-idx]');
+      if (a) {
+        e.preventDefault();
+        const idx = parseInt(a.getAttribute('data-idx'));
+        const p = PROPERTIES[idx];
+        const slug = slugify(p.title);
+        window.location.href = 'properties/' + slug + '.html';
+      }
+    });
+          */
+    
+    // Função para capturar mensagem da URL e preencher o textarea
+    function checkURLForMessage() {
+      console.log('=== CHECKING FOR MESSAGE ===');
+      console.log('1. Função checkURLForMessage executada');
+      
+      // Verificar se há mensagem no localStorage
+      const message = localStorage.getItem('propertyMessage');
+      console.log('2. Mensagem no localStorage:', message ? 'SIM' : 'NÃO');
+      
+      if (message) {
+        console.log('3. Mensagem encontrada, processando...');
+        console.log('4. Mensagem:', message);
+        
+        // Se há uma mensagem no localStorage, rolar para a seção de contato
+        const contactSection = document.getElementById('contato');
+        console.log('5. Seção de contato encontrada:', contactSection ? 'SIM' : 'NÃO');
+        
+        if (contactSection) {
+          console.log('6. Fazendo scroll para seção de contato...');
+          contactSection.scrollIntoView({ behavior: 'smooth' });
+          
+          // Aguardar um pouco para o scroll terminar
+          setTimeout(() => {
+            console.log('7. Timeout executado, procurando textarea...');
+            const messageTextarea = document.querySelector('textarea[name="mensagem"]');
+            console.log('8. Textarea encontrado:', messageTextarea ? 'SIM' : 'NÃO');
+            
+            if (messageTextarea) {
+              console.log('9. Preenchendo textarea com mensagem...');
+              
+              // Usar a mensagem diretamente do localStorage
+              messageTextarea.value = message;
+              messageTextarea.focus();
+              console.log('10. Mensagem preenchida e foco definido!');
+              
+              // Limpar a mensagem do localStorage
+              localStorage.removeItem('propertyMessage');
+              console.log('11. Mensagem removida do localStorage');
+            } else {
+              console.error('ERRO: Textarea não encontrado!');
+            }
+          }, 1000);
+        } else {
+          console.error('ERRO: Seção de contato não encontrada!');
+        }
+      } else {
+        console.log('3. Nenhuma mensagem no localStorage');
+      }
+    }
+    
+    // Executar quando a página carregar
+    document.addEventListener('DOMContentLoaded', checkURLForMessage);
+    
+    // Também executar se a página já estiver carregada
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', checkURLForMessage);
+    } else {
+      checkURLForMessage();
+    }
+    
+    // Executar também quando a página for carregada via redirect/hash change
+    window.addEventListener('load', checkURLForMessage);
+    window.addEventListener('hashchange', checkURLForMessage);
+    
+    // Executar imediatamente para capturar redirecionamentos
+    setTimeout(checkURLForMessage, 500);
+    
+    // Executar imediatamente também
+    checkURLForMessage();
+    
+    // Executar várias vezes para garantir
+    setTimeout(checkURLForMessage, 100);
+    setTimeout(checkURLForMessage, 1000);
+    setTimeout(checkURLForMessage, 2000);
+    
+    // Teste do localStorage - adicionar botão de teste
+    console.log('=== TESTE DO LOCALSTORAGE ===');
+    console.log('1. Verificando se localStorage está disponível:', typeof localStorage !== 'undefined');
+    console.log('2. Testando setItem...');
+    try {
+      localStorage.setItem('test', 'Teste do localStorage');
+      console.log('3. setItem funcionou!');
+      const testValue = localStorage.getItem('test');
+      console.log('4. getItem retornou:', testValue);
+      localStorage.removeItem('test');
+      console.log('5. removeItem funcionou!');
+    } catch (error) {
+      console.error('ERRO no localStorage:', error);
+    }
+  </script>
+
+  <!-- Modal de Vendas -->
+  <div id="salesModal" class="fixed inset-0 bg-black bg-opacity-50 z-[9999] hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6 border-b">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-bold text-gray-900">Comprar Terreno</h2>
+          <button id="closeSalesModal" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+        </div>
+        <div id="modalPropertyInfo" class="mt-4 p-4 bg-gray-50 rounded-lg">
+          <!-- Informações da propriedade serão inseridas aqui -->
+        </div>
+      </div>
+      
+      <div class="p-6">
+        <h3 class="text-lg font-semibold mb-4">Opções de Pagamento</h3>
+        
+        <!-- Opção 1: Pagamento à Vista -->
+        <div class="mb-6 p-4 border-2 border-green-200 rounded-lg bg-green-50">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-lg font-semibold text-green-800">Pagamento à Vista</h4>
+            <span class="text-sm text-green-600 font-medium">Economia de 6%</span>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <span>Preço original:</span>
+              <span id="originalPrice" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span>Desconto (6%):</span>
+              <span id="discountAmount" class="text-green-600 font-semibold"></span>
+            </div>
+            <div class="flex justify-between text-lg font-bold text-green-800">
+              <span>Preço final:</span>
+              <span id="finalPrice"></span>
+            </div>
+          </div>
+          <button class="w-full mt-4 px-4 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors">
+            Comprar à Vista
+          </button>
+        </div>
+        
+        <!-- Opção 2: Financiamento Parcelado -->
+        <div class="mb-6 p-4 border-2 border-blue-200 rounded-lg bg-blue-50">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-lg font-semibold text-blue-800">Financiamento Parcelado</h4>
+            <span class="text-sm text-blue-600 font-medium">3 anos • 20% entrada</span>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <span>Preço do terreno:</span>
+              <span id="propertyPrice" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span>Entrada (20%):</span>
+              <span id="downPayment" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span>Valor financiado:</span>
+              <span id="financedAmount" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span>Parcelas (36x):</span>
+              <span id="monthlyPayment" class="font-semibold"></span>
+            </div>
+            <div class="flex justify-between">
+              <span>Taxa de juros:</span>
+              <span class="text-sm text-gray-600">8.99% ao ano</span>
+            </div>
+          </div>
+          <button class="w-full mt-4 px-4 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+            Financiar Terreno
+          </button>
+        </div>
+        
+        <!-- Informações de Contato -->
+        <div class="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+          <h4 class="font-semibold text-orange-800 mb-2">Precisa de ajuda?</h4>
+          <p class="text-sm text-orange-700 mb-3">Nossa equipe está pronta para ajudar você a escolher a melhor opção de pagamento.</p>
+          <div class="flex gap-2">
+            <button onclick="contactConsultant()" class="flex-1 px-4 py-2 bg-orange-600 text-white text-center font-medium rounded-lg hover:bg-orange-700 transition-colors">
+              Falar com Consultor
+            </button>
+            <a href="https://wa.me/14074210074" target="_blank" class="flex-1 px-4 py-2 border border-orange-300 text-orange-700 text-center font-medium rounded-lg hover:bg-orange-50 transition-colors">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

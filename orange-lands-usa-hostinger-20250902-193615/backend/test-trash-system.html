@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗑️ Teste Sistema de Lixeira - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .feature-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .feature-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            border-color: #f39c12;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-item ul {
+            color: #64748b;
+            margin-left: 20px;
+        }
+        
+        .feature-item li {
+            margin-bottom: 5px;
+        }
+        
+        .test-section {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .test-section h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        
+        .test-section ol {
+            color: #92400e;
+            margin-left: 20px;
+        }
+        
+        .test-section li {
+            margin-bottom: 8px;
+        }
+        
+        .btn {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #e67e22;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .trash-demo {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .trash-demo h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        .property-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .property-card.deleted {
+            opacity: 0.7;
+            background: #f8f9fa;
+        }
+        
+        .property-image {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .property-info {
+            flex: 1;
+        }
+        
+        .property-info h6 {
+            margin: 0;
+            color: #495057;
+        }
+        
+        .property-info small {
+            color: #6c757d;
+        }
+        
+        .property-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗑️ Sistema de Lixeira</h1>
+            <p><strong>Orange Lands USA</strong> - Propriedades Deletadas</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>✅ SISTEMA DE LIXEIRA IMPLEMENTADO!</h3>
+                <p><strong>Propriedades deletadas agora vão para a lixeira em vez de serem removidas permanentemente</strong></p>
+            </div>
+            
+            <div class="feature-section">
+                <h3>🔧 Funcionalidades Implementadas</h3>
+                
+                <div class="feature-item">
+                    <h4>🗑️ Exclusão Lógica</h4>
+                    <ul>
+                        <li>Propriedades deletadas são marcadas com <code>isDeleted = TRUE</code></li>
+                        <li>Dados permanecem no banco de dados</li>
+                        <li>Propriedades não aparecem na listagem principal</li>
+                        <li>Campo <code>isDeleted</code> adicionado à tabela</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>📋 Seção de Lixeira</h4>
+                    <ul>
+                        <li>Área separada para propriedades deletadas</li>
+                        <li>Contador de propriedades na lixeira</li>
+                        <li>Visual diferenciado (opacidade reduzida)</li>
+                        <li>Seção aparece apenas quando há propriedades deletadas</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>🔄 Restauração</h4>
+                    <ul>
+                        <li>Botão "Restaurar" para cada propriedade deletada</li>
+                        <li>API <code>/api/restaurar.php</code> para restaurar propriedades</li>
+                        <li>Confirmação antes de restaurar</li>
+                        <li>Propriedade volta para a listagem principal</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>⚠️ Exclusão Permanente</h4>
+                    <ul>
+                        <li>Botão "Deletar" para exclusão permanente</li>
+                        <li>API <code>/api/deletar-permanente.php</code></li>
+                        <li>Confirmação com aviso de que não pode ser desfeito</li>
+                        <li>Remove propriedade do banco de dados</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h4>🧪 Como Testar o Sistema</h4>
+                <ol>
+                    <li><strong>Acesse o Admin Panel:</strong> <a href="/admin/propriedades.php" target="_blank">/admin/propriedades.php</a></li>
+                    <li><strong>Delete uma propriedade:</strong> Clique no botão "Excluir" (ícone de lixeira)</li>
+                    <li><strong>Verifique a lixeira:</strong> A propriedade deve aparecer na seção "Propriedades Deletadas"</li>
+                    <li><strong>Teste a restauração:</strong> Clique em "Restaurar" para voltar a propriedade</li>
+                    <li><strong>Teste exclusão permanente:</strong> Clique em "Deletar" na lixeira para remover permanentemente</li>
+                </ol>
+            </div>
+            
+            <div class="trash-demo">
+                <h4>🗑️ Demonstração Visual</h4>
+                <p>Como as propriedades aparecem na lixeira:</p>
+                
+                <div class="property-card deleted">
+                    <img src="/frontend/assets/terreno1.jpeg" alt="Propriedade" class="property-image">
+                    <div class="property-info">
+                        <h6>324 Sandpiper St</h6>
+                        <small>324 Sandpiper St, Lake Placid, FL 33852</small>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn btn-success btn-sm">🔄 Restaurar</button>
+                        <button class="btn btn-danger btn-sm">🗑️ Deletar</button>
+                    </div>
+                </div>
+                
+                <div class="property-card deleted">
+                    <img src="/frontend/assets/terreno2.jpeg" alt="Propriedade" class="property-image">
+                    <div class="property-info">
+                        <h6>123 Roebuck St</h6>
+                        <small>123 Roebuck St, Georgetown, FL 32139</small>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn btn-success btn-sm">🔄 Restaurar</button>
+                        <button class="btn btn-danger btn-sm">🗑️ Deletar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-section">
+                <h3>🔧 APIs Criadas</h3>
+                
+                <div class="feature-item">
+                    <h4>📡 API de Restauração</h4>
+                    <ul>
+                        <li><strong>Endpoint:</strong> <code>POST /api/restaurar.php</code></li>
+                        <li><strong>Parâmetros:</strong> <code>{"id": 123}</code></li>
+                        <li><strong>Função:</strong> Marca <code>isDeleted = FALSE</code></li>
+                        <li><strong>Retorno:</strong> JSON com resultado da operação</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>🗑️ API de Exclusão Permanente</h4>
+                    <ul>
+                        <li><strong>Endpoint:</strong> <code>POST /api/deletar-permanente.php</code></li>
+                        <li><strong>Parâmetros:</strong> <code>{"id": 123}</code></li>
+                        <li><strong>Função:</strong> Remove registro do banco</li>
+                        <li><strong>Retorno:</strong> JSON com resultado da operação</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-item">
+                    <h4>📋 API de Listagem Atualizada</h4>
+                    <ul>
+                        <li><strong>Endpoint:</strong> <code>GET /api/listar.php</code></li>
+                        <li><strong>Novo campo:</strong> <code>isDeleted</code> em cada propriedade</li>
+                        <li><strong>Ordenação:</strong> Propriedades ativas primeiro, depois deletadas</li>
+                        <li><strong>Compatibilidade:</strong> Frontend separa automaticamente</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="status">
+                <h3>🎯 RESULTADO FINAL</h3>
+                <p><strong>✅ Exclusão Lógica:</strong> Propriedades vão para lixeira</p>
+                <p><strong>✅ Restauração:</strong> Propriedades podem ser republicadas</p>
+                <p><strong>✅ Exclusão Permanente:</strong> Opção para remover definitivamente</p>
+                <p><strong>✅ Interface Intuitiva:</strong> Seção separada e visual diferenciado</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="/admin/propriedades.php" class="btn">🏠 Testar Admin Panel</a>
+                <a href="/test-url-diagnosis.html" class="btn btn-secondary">🧪 Testar URLs</a>
+                <a href="/blog-removed.html" class="btn btn-secondary">📄 Blog Removido</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        window.onload = function() {
+            console.log('🗑️ Sistema de Lixeira implementado');
+            console.log('✅ Propriedades deletadas vão para lixeira');
+            console.log('🔄 Propriedades podem ser restauradas');
+            console.log('⚠️ Exclusão permanente disponível');
+        };
+    </script>
+</body>
+</html>

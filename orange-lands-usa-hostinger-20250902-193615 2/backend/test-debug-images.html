@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Debug de Imagens - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .property-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+        
+        .property-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+        }
+        
+        .property-card h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .property-card p {
+            color: #6b7280;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .image-test {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .image-test img {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .image-test .url {
+            font-size: 0.8rem;
+            color: #6b7280;
+            word-break: break-all;
+            margin-top: 5px;
+        }
+        
+        .debug-info {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Debug de Imagens</h1>
+            <p><strong>Orange Lands USA</strong> - Investigação de Imagens Antigas</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🔍 DEBUG DE IMAGENS ANTIGAS</h3>
+                <p><strong>Investigando por que as imagens antigas não aparecem no backend</strong></p>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔍 Testes de Debug</h3>
+                <button class="btn" onclick="debugImages()">🔍 Debug Imagens</button>
+                <button class="btn" onclick="testDirectUrls()">🌐 Testar URLs Diretas</button>
+                <button class="btn" onclick="testServeImage()">🔧 Testar serve-image.php</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>🏠 Propriedades com Debug</h3>
+                <div id="propertiesGrid" class="properties-grid">
+                    <!-- Propriedades serão carregadas aqui -->
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🖼️ Testes de Caminhos de Imagens</h3>
+                <div id="imageTests">
+                    <!-- Testes de imagens serão exibidos aqui -->
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>📝 Resultados dos Testes</h3>
+                <div id="testResults" class="result">Clique nos botões para começar os testes...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const BACKEND_URL = 'http://localhost:8000';
+        let PROPERTIES = [];
+        let accessToken = '';
+        
+        // Simular token de admin para testes
+        accessToken = 'admine3ed5f6c1afc8679372d59b7309872a3';
+        
+        function debugImages() {
+            showResult('🔍 Iniciando debug de imagens...');
+            
+            fetch(`${BACKEND_URL}/api/listar.php`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${accessToken}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showResult(`✅ API funcionando: ${data.data.propriedades.length} propriedades encontradas`);
+                    PROPERTIES = data.data.propriedades;
+                    
+                    // Debug das propriedades com imagens
+                    const propertiesWithImages = PROPERTIES.filter(p => p.imagem_url);
+                    showResult(`🖼️ ${propertiesWithImages.length} propriedades com imagens`);
+                    
+                    propertiesWithImages.forEach(property => {
+                        const isOldImage = !property.imagem_url.startsWith('serve-image.php?path=');
+                        const imageType = isOldImage ? 'Antiga' : 'Nova';
+                        showResult(`   ${property.titulo} (ID: ${property.id}) - ${imageType} - URL: ${property.imagem_url}`);
+                    });
+                    
+                    renderProperties();
+                    testImagePaths();
+                } else {
+                    showResult(`❌ Erro na API: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function testDirectUrls() {
+            showResult('🌐 Testando URLs diretas...');
+            
+            const testUrls = [
+                '../frontend/assets/terreno10.jpeg',
+                '../frontend/assets/terreno4.jpeg',
+                '../frontend/assets/terreno6.jpeg',
+                '../serve-image.php?path=assets/terreno10.jpeg',
+                '../serve-image.php?path=assets/terreno4.jpeg'
+            ];
+            
+            testUrls.forEach(url => {
+                const img = new Image();
+                img.onload = function() {
+                    showResult(`✅ ${url} - Carregada com sucesso`);
+                };
+                img.onerror = function() {
+                    showResult(`❌ ${url} - Erro ao carregar`);
+                };
+                img.src = url;
+            });
+        }
+        
+        function testServeImage() {
+            showResult('🔧 Testando serve-image.php...');
+            
+            const testPaths = [
+                'assets/terreno10.jpeg',
+                'assets/terreno4.jpeg',
+                'assets/terreno6.jpeg',
+                'uploads/propriedade_68b72f9a6bcd1_1756835738.png'
+            ];
+            
+            testPaths.forEach(path => {
+                fetch(`${BACKEND_URL}/serve-image.php?path=${encodeURIComponent(path)}`)
+                .then(response => {
+                    if (response.ok) {
+                        showResult(`✅ serve-image.php?path=${path} - ${response.status} ${response.statusText}`);
+                    } else {
+                        showResult(`❌ serve-image.php?path=${path} - ${response.status} ${response.statusText}`);
+                    }
+                })
+                .catch(error => {
+                    showResult(`❌ Erro ao testar ${path}: ${error.message}`);
+                });
+            });
+        }
+        
+        function testImagePaths() {
+            showResult('🔄 Testando caminhos de imagens...');
+            
+            const imageTestsDiv = document.getElementById('imageTests');
+            imageTestsDiv.innerHTML = '';
+            
+            PROPERTIES.forEach(property => {
+                if (property.imagem_url) {
+                    const testDiv = document.createElement('div');
+                    testDiv.className = 'image-test';
+                    
+                    // Determinar se é imagem antiga ou nova
+                    const isOldImage = !property.imagem_url.startsWith('serve-image.php?path=');
+                    const imageType = isOldImage ? 'Antiga' : 'Nova';
+                    
+                    // Construir URLs de teste
+                    const directUrl = `../${property.imagem_url.startsWith('serve-image.php?path=') ? property.imagem_url : 'frontend/' + property.imagem_url}`;
+                    const serveImageUrl = `../serve-image.php?path=${encodeURIComponent(property.imagem_url)}`;
+                    
+                    testDiv.innerHTML = `
+                        <h5>${property.titulo} (ID: ${property.id}) - ${imageType}</h5>
+                        <div class="debug-info">
+                            <strong>URL Original:</strong> ${property.imagem_url}<br>
+                            <strong>É Imagem Antiga:</strong> ${isOldImage}<br>
+                            <strong>URL Direta:</strong> ${directUrl}<br>
+                            <strong>URL serve-image:</strong> ${serveImageUrl}
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div>
+                                <img src="${directUrl}" alt="Teste Direto" onerror="this.style.border='2px solid red'" onload="this.style.border='2px solid green'">
+                                <div class="url">${directUrl}</div>
+                            </div>
+                            <div>
+                                <img src="${serveImageUrl}" alt="Teste serve-image" onerror="this.style.border='2px solid red'" onload="this.style.border='2px solid green'">
+                                <div class="url">${serveImageUrl}</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    imageTestsDiv.appendChild(testDiv);
+                }
+            });
+            
+            showResult(`🖼️ ${PROPERTIES.filter(p => p.imagem_url).length} propriedades com imagens testadas`);
+        }
+        
+        function renderProperties() {
+            const container = document.getElementById('propertiesGrid');
+            container.innerHTML = '';
+            
+            PROPERTIES.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                
+                let imageUrl = '../frontend/assets/terreno1.jpeg'; // Imagem padrão
+                
+                if (property.imagem_url) {
+                    if (property.imagem_url.startsWith('serve-image.php?path=')) {
+                        // Imagem nova
+                        imageUrl = `../${property.imagem_url}`;
+                    } else {
+                        // Imagem antiga
+                        imageUrl = `../frontend/${property.imagem_url}`;
+                    }
+                }
+                
+                const isOldImage = property.imagem_url && !property.imagem_url.startsWith('serve-image.php?path=');
+                const imageType = isOldImage ? 'Antiga' : (property.imagem_url ? 'Nova' : 'Sem imagem');
+                
+                card.innerHTML = `
+                    <img src="${imageUrl}" alt="${property.titulo}" class="property-image" onerror="this.src='../frontend/assets/terreno1.jpeg'">
+                    <h4>${property.titulo}</h4>
+                    <p><strong>ID:</strong> ${property.id}</p>
+                    <p><strong>Preço:</strong> $${property.preco?.toLocaleString() || 'N/A'}</p>
+                    <p><strong>Endereço:</strong> ${property.endereco || 'N/A'}</p>
+                    <p><strong>Acres:</strong> ${property.acres || 'N/A'}</p>
+                    <p><strong>Parcel:</strong> ${property.parcel || 'N/A'}</p>
+                    <p><strong>Tipo de Imagem:</strong> ${imageType}</p>
+                    <p><strong>URL da Imagem:</strong> ${property.imagem_url || 'Nenhuma'}</p>
+                    <div class="debug-info">
+                        <strong>URL Construída:</strong> ${imageUrl}
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            showResult(`🏠 ${PROPERTIES.length} propriedades renderizadas`);
+        }
+        
+        function showResult(message) {
+            const resultDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            resultDiv.textContent += `[${timestamp}] ${message}\n`;
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+        
+        // Executar teste automático ao carregar a página
+        window.onload = function() {
+            showResult('🚀 Página carregada. Execute os testes para investigar as imagens!');
+        };
+    </script>
+</body>
+</html>

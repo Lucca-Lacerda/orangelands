@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Ambas as Imagens - Orange Lands USA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success { border-color: #28a745; background: #d4edda; }
+        .error { border-color: #dc3545; background: #f8d7da; }
+        .url-test {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste de Ambas as Imagens</h1>
+        <p><strong>Orange Lands USA</strong> - Teste de imagens antigas e novas</p>
+        
+        <div class="test-section">
+            <h3>🔧 Lógica Corrigida</h3>
+            <p>Usando lógica diferenciada para imagens antigas e novas:</p>
+            
+            <div class="url-test">
+                <strong>Imagens Antigas:</strong> assets/terreno10.jpeg → ../serve-image.php?path=assets/terreno10.jpeg<br>
+                <strong>Imagens Novas:</strong> serve-image.php?path=uploads/... → ../serve-image.php?path=uploads/...<br>
+                <strong>Lógica:</strong> Se já tem serve-image.php?path=, usa direto; senão, adiciona o prefixo
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🖼️ Teste de Imagens Antigas</h3>
+            <p>Testando imagens antigas (assets/terreno*.jpeg):</p>
+            
+            <div>
+                <h4>terreno10.jpeg</h4>
+                <img src="../serve-image.php?path=assets/terreno10.jpeg" class="test-image" alt="terreno10" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno10.jpeg (antiga) carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno10.jpeg (antiga)')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno10.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>terreno4.jpeg</h4>
+                <img src="../serve-image.php?path=assets/terreno4.jpeg" class="test-image" alt="terreno4" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno4.jpeg (antiga) carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno4.jpeg (antiga)')">
+                <p>URL: <code>../serve-image.php?path=assets/terreno4.jpeg</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🆕 Teste de Imagens Novas</h3>
+            <p>Testando imagens novas (serve-image.php?path=uploads/...):</p>
+            
+            <div>
+                <h4>Imagem Nova 1</h4>
+                <img src="../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png" class="test-image" alt="propriedade nova 1" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ Imagem nova 1 carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar imagem nova 1')">
+                <p>URL: <code>../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png</code></p>
+            </div>
+            
+            <div>
+                <h4>Imagem Nova 2</h4>
+                <img src="../serve-image.php?path=uploads/propriedade_68b72f96ddb3b_1756835734.png" class="test-image" alt="propriedade nova 2" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ Imagem nova 2 carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar imagem nova 2')">
+                <p>URL: <code>../serve-image.php?path=uploads/propriedade_68b72f96ddb3b_1756835734.png</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📝 Instruções</h3>
+            <ol>
+                <li>Abra o console do navegador (F12)</li>
+                <li>Recarregue esta página</li>
+                <li>Verifique se TODAS as imagens (antigas e novas) carregam</li>
+                <li>Observe as mensagens no console</li>
+                <li>Se todas carregarem, a correção funcionou!</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        console.log('🚀 Página de teste de ambas as imagens carregada');
+        console.log('🔧 Testando lógica corrigida para imagens antigas e novas');
+        console.log('📝 Verifique se todas as imagens carregam corretamente');
+        
+        // Simular a lógica corrigida do JavaScript
+        function testImageUrl(imagem_url) {
+            const isOldImage = !imagem_url.startsWith('serve-image.php?path=');
+            const imageUrl = `../${imagem_url.startsWith('serve-image.php?path=') ? imagem_url : 'serve-image.php?path=' + encodeURIComponent(imagem_url)}`;
+            
+            console.log(`Testando URL para ${imagem_url}:`, {
+                isOldImage: isOldImage,
+                imageUrl: imageUrl
+            });
+            
+            return imageUrl;
+        }
+        
+        // Testar com exemplos
+        console.log('🧪 Testando lógica corrigida:');
+        testImageUrl('assets/terreno10.jpeg'); // Imagem antiga
+        testImageUrl('serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png'); // Imagem nova
+    </script>
+</body>
+</html>

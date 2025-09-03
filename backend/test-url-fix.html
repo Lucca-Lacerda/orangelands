@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Correção de URL - Orange Lands USA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success { border-color: #28a745; background: #d4edda; }
+        .error { border-color: #dc3545; background: #f8d7da; }
+        .url-test {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste de Correção de URL</h1>
+        <p><strong>Orange Lands USA</strong> - Teste da correção de URLs de imagens</p>
+        
+        <div class="test-section">
+            <h3>🔧 Teste da Correção</h3>
+            <p>Testando a URL corrigida para imagens antigas:</p>
+            
+            <div class="url-test">
+                <strong>URL Antiga (incorreta):</strong> http://localhost:8000/frontend/assets/terreno10.jpeg<br>
+                <strong>URL Nova (correta):</strong> ../frontend/assets/terreno10.jpeg
+            </div>
+            
+            <div>
+                <h4>Imagem com URL Corrigida</h4>
+                <img src="../frontend/assets/terreno10.jpeg" class="test-image" alt="terreno10 corrigido" 
+                     onload="this.parentElement.className='test-section success'; console.log('✅ terreno10.jpeg com URL corrigida carregada')" 
+                     onerror="this.parentElement.className='test-section error'; console.error('❌ Erro ao carregar terreno10.jpeg com URL corrigida')">
+                <p>URL: <code>../frontend/assets/terreno10.jpeg</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🖼️ Teste de Múltiplas Imagens Antigas</h3>
+            <p>Testando várias imagens antigas com a URL corrigida:</p>
+            
+            <div>
+                <h4>terreno4.jpeg</h4>
+                <img src="../frontend/assets/terreno4.jpeg" class="test-image" alt="terreno4" 
+                     onload="console.log('✅ terreno4.jpeg carregada')" 
+                     onerror="console.error('❌ Erro ao carregar terreno4.jpeg')">
+                <p>URL: <code>../frontend/assets/terreno4.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>terreno6.jpeg</h4>
+                <img src="../frontend/assets/terreno6.jpeg" class="test-image" alt="terreno6" 
+                     onload="console.log('✅ terreno6.jpeg carregada')" 
+                     onerror="console.error('❌ Erro ao carregar terreno6.jpeg')">
+                <p>URL: <code>../frontend/assets/terreno6.jpeg</code></p>
+            </div>
+            
+            <div>
+                <h4>terreno5.jpeg</h4>
+                <img src="../frontend/assets/terreno5.jpeg" class="test-image" alt="terreno5" 
+                     onload="console.log('✅ terreno5.jpeg carregada')" 
+                     onerror="console.error('❌ Erro ao carregar terreno5.jpeg')">
+                <p>URL: <code>../frontend/assets/terreno5.jpeg</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🆕 Teste de Imagens Novas (para comparação)</h3>
+            <p>Testando imagens novas para garantir que ainda funcionam:</p>
+            
+            <div>
+                <h4>Imagem Nova via serve-image.php</h4>
+                <img src="../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png" class="test-image" alt="propriedade nova" 
+                     onload="console.log('✅ Imagem nova carregada')" 
+                     onerror="console.error('❌ Erro ao carregar imagem nova')">
+                <p>URL: <code>../serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png</code></p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📝 Instruções</h3>
+            <ol>
+                <li>Abra o console do navegador (F12)</li>
+                <li>Recarregue esta página</li>
+                <li>Verifique se todas as imagens carregam corretamente</li>
+                <li>Observe as mensagens no console</li>
+                <li>Se todas as imagens carregarem, a correção funcionou!</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        console.log('🚀 Página de teste de correção carregada');
+        console.log('🔧 Testando URLs corrigidas para imagens antigas');
+        console.log('📝 Verifique se todas as imagens carregam corretamente');
+        
+        // Simular a lógica do JavaScript corrigido
+        function testImageUrl(imagem_url) {
+            const isOldImage = !imagem_url.startsWith('serve-image.php?path=');
+            const imageUrl = `${imagem_url.startsWith('serve-image.php?path=') ? '../' + imagem_url : '../frontend/' + imagem_url}`;
+            
+            console.log(`Testando URL:`, {
+                imagem_url: imagem_url,
+                isOldImage: isOldImage,
+                imageUrl: imageUrl
+            });
+            
+            return imageUrl;
+        }
+        
+        // Testar com exemplos
+        console.log('🧪 Testando lógica de construção de URLs:');
+        testImageUrl('assets/terreno10.jpeg');
+        testImageUrl('serve-image.php?path=uploads/propriedade_68b72f9a6bcd1_1756835738.png');
+    </script>
+</body>
+</html>

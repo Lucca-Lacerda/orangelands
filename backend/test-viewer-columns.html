@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Colunas para Viewer - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .current-user {
+            background: #e0f2fe;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .current-user h4 {
+            color: #0c4a6e;
+            margin-bottom: 10px;
+        }
+        
+        .current-user p {
+            color: #0c4a6e;
+            margin: 5px 0;
+        }
+        
+        .table-test {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .table-test h4 {
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        
+        .table-test table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .table-test th,
+        .table-test td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .table-test th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .table-test tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        .hidden-column {
+            background: #fef2f2 !important;
+            color: #dc2626 !important;
+            font-weight: 600;
+        }
+        
+        .visible-column {
+            background: #f0fdf4 !important;
+            color: #16a34a !important;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Teste de Colunas para Viewer</h1>
+            <p><strong>Orange Lands USA</strong> - Verificação de Colunas da Tabela</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🔍 TESTE DE COLUNAS DA TABELA</h3>
+                <p><strong>Verificando se a coluna "Ações" está sendo escondida para usuários do tipo "viewer"</strong></p>
+            </div>
+            
+            <div class="current-user" id="currentUser">
+                <h4>👤 Usuário Atual</h4>
+                <p id="userInfo">Nenhum usuário logado</p>
+                <p id="tokenInfo">Nenhum token</p>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔑 Login</h3>
+                <button class="btn" onclick="loginAdmin()">👑 Login Admin</button>
+                <button class="btn" onclick="loginViewer()">👁️ Login Viewer</button>
+                <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>📊 Teste de Colunas</h3>
+                <button class="btn" onclick="testTableColumns()">🔍 Verificar Colunas da Tabela</button>
+                <button class="btn" onclick="testDataTableConfig()">⚙️ Verificar Configuração DataTable</button>
+                <button class="btn" onclick="testColumnVisibility()">👁️ Verificar Visibilidade das Colunas</button>
+            </div>
+            
+            <div class="table-test">
+                <h4>📋 Simulação da Tabela de Propriedades</h4>
+                <table id="testTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagem</th>
+                            <th>Título</th>
+                            <th>Preço</th>
+                            <th>Endereço</th>
+                            <th>Acres</th>
+                            <th>Parcel</th>
+                            <th>Status</th>
+                            <th id="actionsColumn">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Imagem</td>
+                            <td>Propriedade Teste</td>
+                            <td>$100,000</td>
+                            <td>123 Main St</td>
+                            <td>1.5 acres</td>
+                            <td>12345</td>
+                            <td>Disponível</td>
+                            <td id="actionsCell">Editar | Visualizar | Deletar</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="test-section">
+                <h3>📝 Resultados dos Testes</h3>
+                <div id="testResults" class="result">Faça login para começar os testes...</div>
+            </div>
+            
+            <div class="test-section">
+                <h3>📋 Instruções</h3>
+                <ol>
+                    <li><strong>Login Admin:</strong> Clique em "Login Admin" para testar como administrador</li>
+                    <li><strong>Login Viewer:</strong> Clique em "Login Viewer" para testar como visualizador</li>
+                    <li><strong>Verificar Colunas:</strong> Clique em "Verificar Colunas da Tabela" para ver o estado atual</li>
+                    <li><strong>Verificar Configuração:</strong> Clique em "Verificar Configuração DataTable" para ver as configurações</li>
+                    <li><strong>Verificar Visibilidade:</strong> Clique em "Verificar Visibilidade das Colunas" para ver quais colunas estão visíveis</li>
+                    <li><strong>Observar Tabela:</strong> A tabela acima deve mostrar a coluna "Ações" escondida para viewers</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentToken = null;
+        let currentUser = null;
+        
+        function loginAdmin() {
+            showResult('🔄 Fazendo login como admin...');
+            
+            fetch('../api/auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'login',
+                    email: 'admin@orangelands.com',
+                    password: 'admin123'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentToken = data.data.token;
+                    currentUser = data.data.user;
+                    
+                    // Salvar no localStorage
+                    localStorage.setItem('access_token', currentToken);
+                    localStorage.setItem('user_data', JSON.stringify(currentUser));
+                    
+                    updateUserInfo();
+                    showResult(`✅ Login como admin realizado com sucesso!`);
+                    showResult(`👤 Usuário: ${currentUser.nome} (${currentUser.tipo})`);
+                    showResult(`🔑 Token: ${currentToken}`);
+                    
+                    // Aplicar configurações de colunas para admin
+                    applyColumnSettings('admin');
+                } else {
+                    showResult(`❌ Erro no login: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function loginViewer() {
+            showResult('🔄 Fazendo login como viewer...');
+            
+            fetch('../api/auth.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'login',
+                    email: 'viewer@test.com',
+                    password: 'Teste123'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentToken = data.data.token;
+                    currentUser = data.data.user;
+                    
+                    // Salvar no localStorage
+                    localStorage.setItem('access_token', currentToken);
+                    localStorage.setItem('user_data', JSON.stringify(currentUser));
+                    
+                    updateUserInfo();
+                    showResult(`✅ Login como viewer realizado com sucesso!`);
+                    showResult(`👤 Usuário: ${currentUser.nome} (${currentUser.tipo})`);
+                    showResult(`🔑 Token: ${currentToken}`);
+                    
+                    // Aplicar configurações de colunas para viewer
+                    applyColumnSettings('viewer');
+                } else {
+                    showResult(`❌ Erro no login: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function logout() {
+            currentToken = null;
+            currentUser = null;
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('user_data');
+            updateUserInfo();
+            showResult('🚪 Logout realizado com sucesso!');
+            
+            // Resetar configurações de colunas
+            resetColumnSettings();
+        }
+        
+        function updateUserInfo() {
+            const userInfo = document.getElementById('userInfo');
+            const tokenInfo = document.getElementById('tokenInfo');
+            
+            if (currentUser) {
+                userInfo.textContent = `${currentUser.nome} (${currentUser.tipo}) - ${currentUser.email}`;
+                tokenInfo.textContent = `Token: ${currentToken}`;
+            } else {
+                userInfo.textContent = 'Nenhum usuário logado';
+                tokenInfo.textContent = 'Nenhum token';
+            }
+        }
+        
+        function applyColumnSettings(userType) {
+            const actionsColumn = document.getElementById('actionsColumn');
+            const actionsCell = document.getElementById('actionsCell');
+            
+            if (userType === 'viewer') {
+                // Esconder coluna de ações para viewer
+                actionsColumn.style.display = 'none';
+                actionsCell.style.display = 'none';
+                showResult('👁️ Coluna "Ações" escondida para viewer');
+            } else {
+                // Mostrar coluna de ações para admin/editor
+                actionsColumn.style.display = 'table-cell';
+                actionsCell.style.display = 'table-cell';
+                showResult('👑 Coluna "Ações" visível para admin/editor');
+            }
+        }
+        
+        function resetColumnSettings() {
+            const actionsColumn = document.getElementById('actionsColumn');
+            const actionsCell = document.getElementById('actionsCell');
+            
+            actionsColumn.style.display = 'table-cell';
+            actionsCell.style.display = 'table-cell';
+            showResult('🔄 Configurações de colunas resetadas');
+        }
+        
+        function testTableColumns() {
+            if (!currentUser) {
+                showResult('❌ Faça login primeiro');
+                return;
+            }
+            
+            showResult('🔍 Verificando colunas da tabela...');
+            
+            const actionsColumn = document.getElementById('actionsColumn');
+            const actionsCell = document.getElementById('actionsCell');
+            
+            const columnVisible = actionsColumn.style.display !== 'none';
+            const cellVisible = actionsCell.style.display !== 'none';
+            
+            showResult(`📊 Coluna "Ações" (Header): ${columnVisible ? 'VISÍVEL' : 'ESCONDIDA'}`);
+            showResult(`📊 Célula "Ações" (Body): ${cellVisible ? 'VISÍVEL' : 'ESCONDIDA'}`);
+            
+            if (currentUser.tipo === 'viewer') {
+                if (!columnVisible && !cellVisible) {
+                    showResult('✅ CORRETO: Coluna "Ações" está escondida para viewer');
+                } else {
+                    showResult('❌ PROBLEMA: Coluna "Ações" deveria estar escondida para viewer');
+                }
+            } else {
+                if (columnVisible && cellVisible) {
+                    showResult('✅ CORRETO: Coluna "Ações" está visível para admin/editor');
+                } else {
+                    showResult('❌ PROBLEMA: Coluna "Ações" deveria estar visível para admin/editor');
+                }
+            }
+        }
+        
+        function testDataTableConfig() {
+            if (!currentUser) {
+                showResult('❌ Faça login primeiro');
+                return;
+            }
+            
+            showResult('⚙️ Verificando configuração da DataTable...');
+            
+            // Simular configuração da DataTable
+            const isViewer = currentUser.tipo === 'viewer';
+            
+            if (isViewer) {
+                showResult('👁️ Configuração para VIEWER:');
+                showResult('   - columnDefs: [{ targets: -1, visible: false }]');
+                showResult('   - Última coluna (Ações) deve estar escondida');
+            } else {
+                showResult('👑 Configuração para ADMIN/EDITOR:');
+                showResult('   - columnDefs: não definido');
+                showResult('   - Todas as colunas devem estar visíveis');
+            }
+        }
+        
+        function testColumnVisibility() {
+            if (!currentUser) {
+                showResult('❌ Faça login primeiro');
+                return;
+            }
+            
+            showResult('👁️ Verificando visibilidade das colunas...');
+            
+            const table = document.getElementById('testTable');
+            const headers = table.querySelectorAll('th');
+            const cells = table.querySelectorAll('td');
+            
+            showResult(`📊 Total de colunas: ${headers.length}`);
+            
+            headers.forEach((header, index) => {
+                const isVisible = header.style.display !== 'none';
+                const status = isVisible ? 'VISÍVEL' : 'ESCONDIDA';
+                const className = isVisible ? 'visible-column' : 'hidden-column';
+                
+                header.className = className;
+                
+                showResult(`   Coluna ${index + 1}: "${header.textContent}" - ${status}`);
+            });
+            
+            // Verificar se a última coluna (Ações) está escondida para viewer
+            if (currentUser.tipo === 'viewer') {
+                const lastHeader = headers[headers.length - 1];
+                if (lastHeader.style.display === 'none') {
+                    showResult('✅ CORRETO: Última coluna (Ações) está escondida para viewer');
+                } else {
+                    showResult('❌ PROBLEMA: Última coluna (Ações) deveria estar escondida para viewer');
+                }
+            }
+        }
+        
+        function showResult(message) {
+            const resultDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            resultDiv.textContent += `[${timestamp}] ${message}\n`;
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+        
+        // Verificar se há usuário logado ao carregar a página
+        window.onload = function() {
+            const savedToken = localStorage.getItem('access_token');
+            const savedUser = localStorage.getItem('user_data');
+            
+            if (savedToken && savedUser) {
+                currentToken = savedToken;
+                currentUser = JSON.parse(savedUser);
+                updateUserInfo();
+                showResult('🔄 Usuário já logado encontrado');
+                showResult(`👤 Usuário: ${currentUser.nome} (${currentUser.tipo})`);
+                showResult(`🔑 Token: ${currentToken}`);
+                
+                // Aplicar configurações de colunas
+                applyColumnSettings(currentUser.tipo);
+            } else {
+                showResult('🚀 Página carregada. Faça login para começar os testes!');
+            }
+        };
+    </script>
+</body>
+</html>

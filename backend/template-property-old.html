@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{PROPERTY_TITLE}} — Orange Lands USA</title>
+  <script src="https://cdn.tailwindcss.com">
+    // Modal de compra
+    function openPurchaseModal() {
+      const modal = document.getElementById('purchaseModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // Preencher informações da propriedade
+        document.getElementById('propertyTitle').textContent = '{{PROPERTY_TITLE}}';
+        document.getElementById('propertyAddress').textContent = '{{PROPERTY_ADDRESS}}';
+        document.getElementById('propertyPrice').textContent = '{{PROPERTY_PRICE}}';
+        document.getElementById('propertyParcel').textContent = '{{PROPERTY_PARCEL}}';
+        document.getElementById('propertyAcres').textContent = '{{PROPERTY_ACRES}}';
+        
+        // Calcular valores
+        const price = {{PROPERTY_PRICE_NUMERIC}};
+        const discount = price * 0.06;
+        const finalPrice = price - discount;
+        const downPayment = price * 0.20;
+        const financedAmount = price - downPayment;
+        const monthlyPayment = (financedAmount * 1.0899) / 36;
+        
+        document.getElementById('originalPrice').textContent = `${price.toLocaleString()}`;
+        document.getElementById('discountAmount').textContent = `${discount.toLocaleString()}`;
+        document.getElementById('finalPrice').textContent = `${finalPrice.toLocaleString()}`;
+        document.getElementById('downPaymentAmount').textContent = `${downPayment.toLocaleString()}`;
+        document.getElementById('financedAmount').textContent = `${financedAmount.toLocaleString()}`;
+        document.getElementById('monthlyPayment').textContent = `${monthlyPayment.toFixed(0)}`;
+      }
+    }
+
+    function closePurchaseModal() {
+      const modal = document.getElementById('purchaseModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function contactConsultant() {
+      closePurchaseModal();
+      
+      // Redirecionar para a página principal com mensagem pré-preenchida
+      const message = encodeURIComponent(`Olá! Gostaria de saber mais sobre o terreno {{PROPERTY_TITLE}} ({{PROPERTY_ADDRESS}}).
+
+Detalhes:
+- Preço: {{PROPERTY_PRICE}}
+- Parcel: {{PROPERTY_PARCEL}}
+- Acres: {{PROPERTY_ACRES}}
+
+Por favor, entre em contato comigo para mais informações.`);
+      
+      window.location.href = `/?message=${message}`;
+    }
+
+    function submitPurchaseForm() {
+      const form = document.getElementById('purchaseForm');
+      const formData = new FormData(form);
+      
+      // Simular envio do formulário
+      alert('Formulário enviado com sucesso! Nossa equipe entrará em contato em breve.');
+      closePurchaseModal();
+    }
+
+    // Fechar modal ao clicar fora
+    document.addEventListener('click', (e) => {
+      const modal = document.getElementById('purchaseModal');
+      if (e.target === modal) {
+        closePurchaseModal();
+      }
+    });
+
+    // Fechar modal com ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePurchaseModal();
+      }
+    });
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map{height:380px}
+    @media (max-width: 768px) {
+      #map{height:300px}
+    }
+    .property-hero {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    }
+    .map-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1000;
+      background: white;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .map-controls button {
+      display: block;
+      width: 100%;
+      margin-bottom: 5px;
+      padding: 6px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    .map-controls button:hover {
+      background: #f97316;
+      color: white;
+      border-color: #f97316;
+    }
+    .map-controls button:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center">
+            <a href="/" class="text-2xl font-bold text-orange-600">Orange Lands USA</a>
+          </div>
+          <nav class="hidden md:flex space-x-8">
+            <a href="/" class="text-gray-700 hover:text-orange-600">Início</a>
+            <a href="/#terrenos" class="text-gray-700 hover:text-orange-600">Terrenos</a>
+            <a href="/#mapa" class="text-gray-700 hover:text-orange-600">Mapa</a>
+            <a href="/#leilao" class="text-gray-700 hover:text-orange-600">Leilão</a>
+            <a href="/#contato" class="text-gray-700 hover:text-orange-600">Contato</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="property-hero text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h1 class="text-4xl md:text-6xl font-bold mb-4">{{PROPERTY_TITLE}}</h1>
+          <p class="text-xl md:text-2xl mb-6">{{PROPERTY_ADDRESS}}</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div class="text-center">
+              <div class="text-3xl md:text-4xl font-bold">{{PROPERTY_PRICE}}</div>
+              <div class="text-sm opacity-90">Preço Total</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl md:text-3xl font-bold">{{PROPERTY_ACRES}}</div>
+              <div class="text-sm opacity-90">Acres</div>
+            </div>
+            <div class="text-center">
+              <div class="text-lg md:text-xl font-bold">{{PROPERTY_PARCEL}}</div>
+              <div class="text-sm opacity-90">Parcel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Left Column -->
+        <div class="lg:col-span-2 space-y-8">
+          <!-- Property Image -->
+          <section class="property-feature rounded-2xl border bg-white p-6 shadow-sm">
+            <div class="aspect-w-16 aspect-h-12 bg-gray-200 rounded-lg overflow-hidden">
+              <img src="../{{PROPERTY_IMAGE}}" 
+                   alt="{{PROPERTY_TITLE}}" 
+                   class="w-full h-full object-cover"
+                   onerror="this.src='../frontend/assets/terreno1.jpeg'">
+            </div>
+          </section>
+
+          <!-- Property Features -->
+          <section class="property-feature rounded-2xl border bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Características do Terreno</h2>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                  <span class="text-gray-700">Lote residencial na Flórida</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                  <span class="text-gray-700">Vias de acesso e energia</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                  <span class="text-gray-700">Ideal para construir</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                  <span class="text-gray-700">Perfeito para investimento</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                  <span class="text-gray-700">Bairro tranquilo</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                  <span class="text-gray-700">Próximo a lagos</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Property Details -->
+          <section class="property-feature rounded-2xl border bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Detalhes Técnicos</h2>
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <h3 class="font-semibold text-gray-700 mb-2">Informações Básicas</h3>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Endereço:</span>
+                    <span class="font-medium">{{PROPERTY_TITLE}}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Cidade:</span>
+                    <span class="font-medium">{{PROPERTY_CITY}}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Estado:</span>
+                    <span class="font-medium">Flórida</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Parcel:</span>
+                    <span class="font-medium">{{PROPERTY_PARCEL}}</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-700 mb-2">Medidas</h3>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Área:</span>
+                    <span class="font-medium">{{PROPERTY_ACRES}}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Preço por acre:</span>
+                    <span class="font-medium">${{PROPERTY_PRICE_PER_ACRE}}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Status:</span>
+                    <span class="font-medium text-green-600">Disponível</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Description -->
+          <section class="property-feature rounded-2xl border bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Descrição</h2>
+            <p class="text-gray-700 leading-relaxed">{{PROPERTY_DESCRIPTION}}</p>
+          </section>
+
+          <!-- Map -->
+          <section class="property-feature rounded-2xl border bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Localização</h2>
+            <div class="relative">
+              <div id="map" class="rounded-lg"></div>
+              <div class="map-controls">
+                <button onclick="fitBounds()">Ajustar vista</button>
+                <button onclick="clearMarkers()">Limpar marcadores</button>
+                <button onclick="toggleClusters()">Alternar clusters</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Purchase Card -->
+          <div class="bg-white rounded-2xl border p-6 shadow-sm sticky top-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Comprar Este Terreno</h3>
+            <div class="space-y-4">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-orange-600">{{PROPERTY_PRICE}}</div>
+                <div class="text-sm text-gray-600">Preço Total</div>
+              </div>
+              <button onclick="openPurchaseModal()" 
+                      class="w-full bg-orange-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+                Comprar Agora
+              </button>
+              <button onclick="contactConsultant()" 
+                      class="w-full border border-orange-600 text-orange-600 py-3 px-6 rounded-lg font-semibold hover:bg-orange-50 transition-colors">
+                Falar com Consultor
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="bg-white rounded-2xl border p-6 shadow-sm">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">Informações de Contato</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                  <span class="text-orange-600 text-sm">📞</span>
+                </div>
+                <span class="text-gray-700">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                  <span class="text-orange-600 text-sm">✉️</span>
+                </div>
+                <span class="text-gray-700">contato@orangelands.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                  <span class="text-orange-600 text-sm">🕒</span>
+                </div>
+                <span class="text-gray-700">Seg-Sex: 9h-18h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-2xl font-bold mb-4">Orange Lands USA</h3>
+            <p class="text-gray-400">Especialistas em propriedades e terrenos nos Estados Unidos.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Links Rápidos</h4>
+            <ul class="space-y-2">
+              <li><a href="/" class="text-gray-400 hover:text-white">Início</a></li>
+              <li><a href="/#terrenos" class="text-gray-400 hover:text-white">Terrenos</a></li>
+              <li><a href="/#mapa" class="text-gray-400 hover:text-white">Mapa</a></li>
+              <li><a href="/#leilao" class="text-gray-400 hover:text-white">Leilão</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contato</h4>
+            <p class="text-gray-400">Email: contato@orangelands.com</p>
+            <p class="text-gray-400">Telefone: +1 (555) 123-4567</p>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+          <p>&copy; 2024 Orange Lands USA. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal de Compra -->
+  <div id="purchaseModal" class="fixed inset-0 bg-black bg-opacity-50 z-[9999] hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6 border-b">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-bold text-gray-900">Comprar Terreno</h2>
+          <button onclick="closePurchaseModal()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+        </div>
+        <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+          <h3 class="font-semibold text-lg" id="propertyTitle">{{PROPERTY_TITLE}}</h3>
+          <p class="text-gray-600" id="propertyAddress">{{PROPERTY_ADDRESS}}</p>
+          <p class="text-gray-600" id="propertyParcel">Parcel: {{PROPERTY_PARCEL}}</p>
+          <p class="text-gray-600" id="propertyAcres">{{PROPERTY_ACRES}}</p>
+        </div>
+      </div>
+      
+      <div class="p-6">
+        <form id="purchaseForm" onsubmit="event.preventDefault(); submitPurchaseForm();">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Nome Completo</label>
+              <input type="text" name="name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+              <input type="tel" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Mensagem</label>
+              <textarea name="message" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"></textarea>
+            </div>
+          </div>
+          
+          <div class="mt-6 flex gap-3">
+            <button type="submit" class="flex-1 bg-orange-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
+              Enviar Solicitação
+            </button>
+            <button type="button" onclick="closePurchaseModal()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Inicializar mapa
+    let map;
+    let markers = [];
+    let markerClusterGroup;
+
+    function initMap() {
+      map = L.map('map').setView([28.5383, -81.3792], 10);
+      
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+      
+      // Adicionar marcador para a propriedade
+      const marker = L.marker([28.5383, -81.3792]).addTo(map);
+      marker.bindPopup('<b>{{PROPERTY_TITLE}}</b><br>{{PROPERTY_ADDRESS}}').openPopup();
+      markers.push(marker);
+    }
+
+    function fitBounds() {
+      if (markers.length > 0) {
+        const group = new L.featureGroup(markers);
+        map.fitBounds(group.getBounds().pad(0.1));
+      }
+    }
+
+    function clearMarkers() {
+      markers.forEach(marker => map.removeLayer(marker));
+      markers = [];
+    }
+
+    function toggleClusters() {
+      // Implementar clusters se necessário
+    }
+
+    // Inicializar mapa quando a página carregar
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(initMap, 100);
+    });
+  </script>
+</body>
+</html>

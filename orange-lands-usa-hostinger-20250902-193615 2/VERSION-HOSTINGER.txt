@@ -1,0 +1,33 @@
+Orange Lands USA - Versão Hostinger
+Versão: 1.0.0-Hostinger
+Data: Tue Sep  2 19:36:15 EDT 2025
+Build: 20250902-193615
+
+Otimizações para Hostinger:
+- Configuração de banco otimizada
+- .htaccess específico para Hostinger
+- Instalador web integrado
+- Testes de funcionamento
+- Documentação específica
+
+Requisitos Hostinger:
+- PHP 8.1+
+- MySQL/MariaDB
+- SSL (recomendado)
+- Mod_rewrite habilitado
+
+Funcionalidades:
+- Sistema de Login com JWT
+- Gerenciamento de Propriedades
+- Gerenciamento de Usuários
+- Upload de Imagens
+- Páginas Dinâmicas
+- Layout Responsivo
+- Admin Panel
+- API RESTful
+
+Instalação:
+1. Upload dos arquivos
+2. Configurar banco de dados
+3. Executar install-hostinger.php
+4. Testar com test-hostinger.php

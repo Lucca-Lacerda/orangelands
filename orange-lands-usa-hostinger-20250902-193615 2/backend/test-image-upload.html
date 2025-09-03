@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste Upload de Imagem - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #f97316;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .step {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-color: #f97316;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .step-number {
+            background: #f97316;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .refresh-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+        }
+        
+        .refresh-btn:hover {
+            background: #ea580c;
+            transform: translateY(-1px);
+        }
+        
+        .debug-info {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .debug-info h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        
+        .debug-info code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Teste Upload de Imagem</h1>
+            <p><strong>Orange Lands USA</strong> - Verificação de Upload de Imagens</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🔍 DIAGNÓSTICO EM ANDAMENTO</h3>
+                <p><strong>Problema:</strong> Propriedades novas sempre retornam sem imagem</p>
+                <p><strong>Status:</strong> Debug adicionado ao frontend para investigação</p>
+            </div>
+            
+            <div class="test-section">
+                <h3>🧪 Como Testar o Upload de Imagem</h3>
+                
+                <div class="step">
+                    <h4><span class="step-number">1</span>Acesse o Admin Panel</h4>
+                    <p>Vá para: <a href="/admin/propriedades.php" target="_blank">/admin/propriedades.php</a></p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">2</span>Abra o Console do Navegador</h4>
+                    <p>Pressione <code>F12</code> ou <code>Ctrl+Shift+I</code> (Windows) / <code>Cmd+Option+I</code> (Mac)</p>
+                    <p>Vá para a aba <strong>"Console"</strong></p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">3</span>Adicione uma Nova Propriedade</h4>
+                    <p>Clique em <strong>"Adicionar Propriedade"</strong></p>
+                    <p>Preencha os campos obrigatórios:</p>
+                    <ul>
+                        <li>Título</li>
+                        <li>Acres</li>
+                        <li>Preço</li>
+                        <li>Status</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">4</span>Selecione uma Imagem</h4>
+                    <p>No campo <strong>"Imagem Principal"</strong>, selecione um arquivo de imagem</p>
+                    <p>Formatos aceitos: JPG, PNG, WEBP (máximo 5MB)</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">5</span>Salve a Propriedade</h4>
+                    <p>Clique em <strong>"Salvar"</strong></p>
+                    <p><strong>IMPORTANTE:</strong> Observe o console do navegador para mensagens de debug</p>
+                </div>
+                
+                <div class="step">
+                    <h4><span class="step-number">6</span>Verifique o Console</h4>
+                    <p>Procure por estas mensagens no console:</p>
+                    <div class="debug-info">
+                        <h4>Mensagens de Debug Esperadas:</h4>
+                        <p><code>Dados da propriedade: {titulo: "...", imagem_url: "serve-image.php?path=..."}</code></p>
+                        <p><code>Imagem URL: serve-image.php?path=uploads/propriedade_xxx.jpg</code></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔍 O que Verificar</h3>
+                
+                <div class="step">
+                    <h4>✅ Upload Funcionando</h4>
+                    <p>Se você ver no console:</p>
+                    <ul>
+                        <li><code>Dados da propriedade:</code> com <code>imagem_url</code> preenchido</li>
+                        <li><code>Imagem URL:</code> com URL válida</li>
+                    </ul>
+                    <p><strong>Resultado:</strong> Upload está funcionando corretamente</p>
+                </div>
+                
+                <div class="step">
+                    <h4>❌ Upload com Problema</h4>
+                    <p>Se você ver no console:</p>
+                    <ul>
+                        <li><code>Dados da propriedade:</code> sem <code>imagem_url</code></li>
+                        <li><code>Imagem URL:</code> undefined ou null</li>
+                    </ul>
+                    <p><strong>Resultado:</strong> Há um problema no processo de upload</p>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🛠️ Soluções Possíveis</h3>
+                
+                <div class="step">
+                    <h4>Se o Upload Não Funcionar:</h4>
+                    <ol>
+                        <li><strong>Verifique o arquivo:</strong> Certifique-se de que é uma imagem válida</li>
+                        <li><strong>Verifique o tamanho:</strong> Máximo 5MB</li>
+                        <li><strong>Verifique o formato:</strong> JPG, PNG ou WEBP</li>
+                        <li><strong>Recarregue a página:</strong> Pode ser um problema temporário</li>
+                        <li><strong>Teste com outra imagem:</strong> Pode ser problema específico do arquivo</li>
+                    </ol>
+                </div>
+                
+                <div class="step">
+                    <h4>Se o Upload Funcionar mas a Imagem Não Aparecer:</h4>
+                    <ol>
+                        <li><strong>Verifique a listagem:</strong> A imagem deve aparecer na tabela</li>
+                        <li><strong>Verifique a página da propriedade:</strong> A imagem deve aparecer na descrição</li>
+                        <li><strong>Verifique o console:</strong> Pode haver erros de carregamento</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="status">
+                <h3>📊 Status do Sistema</h3>
+                <p><strong>✅ API de Upload:</strong> Funcionando (testado com curl)</p>
+                <p><strong>✅ API de Adicionar:</strong> Funcionando (testado com curl)</p>
+                <p><strong>🔍 Frontend:</strong> Debug adicionado para investigação</p>
+                <p><strong>🧪 Teste:</strong> Aguardando resultado do usuário</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="refresh-btn" onclick="location.reload(true)">🔄 Atualizar Página</button>
+                <button class="refresh-btn" onclick="window.open('/admin/propriedades.php', '_blank')">⚙️ Abrir Admin Panel</button>
+                <button class="refresh-btn" onclick="testUpload()">🧪 Testar Upload</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function testUpload() {
+            // Abrir o admin panel em nova aba
+            const adminWindow = window.open('/admin/propriedades.php', '_blank');
+            
+            // Instruções para o usuário
+            setTimeout(() => {
+                alert('Admin Panel aberto! Siga os passos na página de teste para verificar o upload de imagem.');
+            }, 1000);
+        }
+        
+        window.onload = function() {
+            console.log('🧪 Teste de Upload de Imagem carregado');
+            console.log('✅ Debug adicionado ao frontend');
+            console.log('🔍 Aguardando teste do usuário');
+        };
+    </script>
+</body>
+</html>

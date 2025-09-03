@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste Específico - Propriedade 09090909 - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .result {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .success {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .error {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .warning {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .info {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .status {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .status h3 {
+            color: #065f46;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .url-test {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .url-test h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .url-test a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: monospace;
+            background: #f0f9ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .url-test a:hover {
+            background: #e0f2fe;
+        }
+        
+        .url-test .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .url-test .status-ok {
+            background: #10b981;
+        }
+        
+        .url-test .status-error {
+            background: #ef4444;
+        }
+        
+        .url-test .status-pending {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Teste Específico - Propriedade 09090909</h1>
+            <p><strong>Orange Lands USA</strong> - Diagnóstico do Problema de Roteamento</p>
+        </div>
+        
+        <div class="content">
+            <div class="status">
+                <h3>🔍 DIAGNÓSTICO DO PROBLEMA</h3>
+                <p><strong>Testando especificamente a propriedade "09090909" que está retornando "Not Found"</strong></p>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔗 URLs para Testar</h3>
+                <div class="url-test">
+                    <h4>URLs Diretas:</h4>
+                    <a href="http://localhost:8000/properties/09090909.html" target="_blank" id="url1">
+                        <span class="status-indicator status-pending"></span>
+                        http://localhost:8000/properties/09090909.html
+                    </a>
+                    <a href="http://localhost:8000/property.php?id=25" target="_blank" id="url2">
+                        <span class="status-indicator status-pending"></span>
+                        http://localhost:8000/property.php?id=25
+                    </a>
+                </div>
+                
+                <div class="url-test">
+                    <h4>URLs Alternativas:</h4>
+                    <a href="http://localhost:8000/properties/09090909" target="_blank" id="url3">
+                        <span class="status-indicator status-pending"></span>
+                        http://localhost:8000/properties/09090909 (sem .html)
+                    </a>
+                    <a href="http://localhost:8000/property.php?slug=09090909" target="_blank" id="url4">
+                        <span class="status-indicator status-pending"></span>
+                        http://localhost:8000/property.php?slug=09090909
+                    </a>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🧪 Testes Automáticos</h3>
+                <button class="btn" onclick="testAllURLs()">📡 Testar Todas as URLs</button>
+                <button class="btn" onclick="testPropertyData()">🏠 Testar Dados da Propriedade</button>
+                <button class="btn" onclick="testFrontendIntegration()">🌐 Testar Integração Frontend</button>
+            </div>
+            
+            <div class="test-section">
+                <h3>📝 Resultados dos Testes</h3>
+                <div id="testResults" class="result">Clique nos botões para começar os testes...</div>
+            </div>
+            
+            <div class="test-section">
+                <h3>📋 Instruções para o Usuário</h3>
+                <ol>
+                    <li><strong>Clique nas URLs acima:</strong> Teste cada uma para ver qual funciona</li>
+                    <li><strong>Execute os testes automáticos:</strong> Clique nos botões para verificar o status</li>
+                    <li><strong>Verifique o console do navegador:</strong> Pressione F12 e veja se há erros</li>
+                    <li><strong>Limpe o cache do navegador:</strong> Ctrl+Shift+R ou Cmd+Shift+R</li>
+                    <li><strong>Teste em modo incógnito:</strong> Abra uma janela privada</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const BACKEND_URL = 'http://localhost:8000';
+        
+        function testAllURLs() {
+            showResult('🔄 Testando todas as URLs...');
+            
+            const urls = [
+                { id: 'url1', url: 'http://localhost:8000/properties/09090909.html', name: 'URL Principal' },
+                { id: 'url2', url: 'http://localhost:8000/property.php?id=25', name: 'URL por ID' },
+                { id: 'url3', url: 'http://localhost:8000/properties/09090909', name: 'URL sem .html' },
+                { id: 'url4', url: 'http://localhost:8000/property.php?slug=09090909', name: 'URL por slug' }
+            ];
+            
+            urls.forEach((urlInfo, index) => {
+                showResult(`\n📡 Testando ${urlInfo.name}: ${urlInfo.url}`);
+                
+                fetch(urlInfo.url, { method: 'HEAD' })
+                .then(response => {
+                    const statusElement = document.querySelector(`#${urlInfo.id} .status-indicator`);
+                    
+                    if (response.ok) {
+                        showResult(`   ✅ Status: ${response.status} - FUNCIONANDO`);
+                        statusElement.className = 'status-indicator status-ok';
+                    } else {
+                        showResult(`   ❌ Status: ${response.status} - ERRO`);
+                        statusElement.className = 'status-indicator status-error';
+                    }
+                })
+                .catch(error => {
+                    showResult(`   ❌ Erro: ${error.message}`);
+                    const statusElement = document.querySelector(`#${urlInfo.id} .status-indicator`);
+                    statusElement.className = 'status-indicator status-error';
+                });
+            });
+        }
+        
+        function testPropertyData() {
+            showResult('🔄 Testando dados da propriedade...');
+            
+            // Testar API pública
+            fetch(`${BACKEND_URL}/api/listar-publico.php`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showResult(`✅ API pública funcionando: ${data.data.propriedades.length} propriedades`);
+                    
+                    // Buscar propriedade 09090909
+                    const property = data.data.propriedades.find(p => p.titulo === '09090909');
+                    
+                    if (property) {
+                        showResult(`✅ Propriedade encontrada:`);
+                        showResult(`   ID: ${property.id}`);
+                        showResult(`   Título: ${property.titulo}`);
+                        showResult(`   Endereço: ${property.endereco}`);
+                        showResult(`   Preço: ${property.preco_formatado}`);
+                        showResult(`   Acres: ${property.acres}`);
+                        showResult(`   Slug: ${property.slug || 'null'}`);
+                    } else {
+                        showResult(`❌ Propriedade "09090909" não encontrada na API`);
+                    }
+                } else {
+                    showResult(`❌ Erro na API: ${data.error}`);
+                }
+            })
+            .catch(error => {
+                showResult(`❌ Erro de conexão: ${error.message}`);
+            });
+        }
+        
+        function testFrontendIntegration() {
+            showResult('🔄 Testando integração do frontend...');
+            
+            // Simular o comportamento do frontend
+            const property = { title: '09090909', id: 25 };
+            
+            showResult(`🏠 Propriedade: ${property.title}`);
+            showResult(`   ID: ${property.id}`);
+            
+            // Testar função getPropertyId
+            const propertyId = getPropertyId(property.title);
+            showResult(`   Property ID gerado: ${propertyId}`);
+            
+            // Testar URL gerada
+            const generatedUrl = `properties/${propertyId}.html`;
+            showResult(`   URL gerada: ${generatedUrl}`);
+            
+            // Testar se a URL funciona
+            const fullUrl = `${BACKEND_URL}/${generatedUrl}`;
+            showResult(`   URL completa: ${fullUrl}`);
+            
+            fetch(fullUrl, { method: 'HEAD' })
+            .then(response => {
+                if (response.ok) {
+                    showResult(`   ✅ URL funciona - Status: ${response.status}`);
+                } else {
+                    showResult(`   ❌ URL não funciona - Status: ${response.status}`);
+                }
+            })
+            .catch(error => {
+                showResult(`   ❌ Erro ao testar URL: ${error.message}`);
+            });
+        }
+        
+        // Funções auxiliares do frontend
+        function slugify(t) {
+            return t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+        }
+        
+        function getPropertyId(title) {
+            const propertyMap = {
+                '123 Roebuck St': '123-roebuck-st',
+                '324 Sandpiper St': '324-sandpiper-st',
+                '408 Mourning Dove Rd': '408-mourning-dove-rd',
+                '5142 Pueblo Ave': '5142-pueblo-ave',
+                'Adrian Ave, Interlachen': 'adrian-ave-interlachen',
+                'Caribbean St, Interlachen': 'caribbean-st-interlachen',
+                'Delta Ct, Interlachen': 'delta-ct-interlachen',
+                'Easy Ln': 'easy-ln',
+                'Lake Lucy Cir, Interlachen': 'lake-lucy-cir-interlachen'
+            };
+            return propertyMap[title] || slugify(title);
+        }
+        
+        function showResult(message) {
+            const resultDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            resultDiv.textContent += `[${timestamp}] ${message}\n`;
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+        
+        // Executar teste automático ao carregar a página
+        window.onload = function() {
+            showResult('🚀 Página carregada. Testando especificamente a propriedade "09090909"...');
+            showResult('💡 Clique nos botões para executar os testes ou teste as URLs diretamente');
+        };
+    </script>
+</body>
+</html>

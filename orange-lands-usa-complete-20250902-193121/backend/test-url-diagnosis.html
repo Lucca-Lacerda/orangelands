@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔍 Diagnóstico de URLs - Orange Lands USA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #f97316;
+        }
+        
+        .test-section h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .url-test {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .url-test:hover {
+            border-color: #f97316;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .url-test h4 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .url-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .url-links a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            background: #fef3c7;
+            border-radius: 6px;
+            border: 1px solid #fbbf24;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .url-links a:hover {
+            background: #f97316;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .test-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 5px;
+        }
+        
+        .test-btn:hover {
+            background: #ea580c;
+            transform: translateY(-1px);
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-weight: 500;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .status.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+        }
+        
+        .status.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+        
+        .debug-info {
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+        
+        .refresh-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 10px 5px;
+        }
+        
+        .refresh-btn:hover {
+            background: #ea580c;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Diagnóstico de URLs</h1>
+            <p><strong>Orange Lands USA</strong> - Teste Completo de Funcionamento</p>
+        </div>
+        
+        <div class="content">
+            <div class="test-section">
+                <h3>🧪 Teste Automático de URLs</h3>
+                <p>Clique nos botões abaixo para testar automaticamente todas as URLs:</p>
+                
+                <button class="test-btn" onclick="testAllUrls()">🧪 Testar Todas as URLs</button>
+                <button class="test-btn" onclick="testFriendlyUrls()">🔗 Testar URLs Amigáveis</button>
+                <button class="test-btn" onclick="testDirectUrls()">📄 Testar URLs Diretas</button>
+                <button class="test-btn" onclick="clearResults()">🗑️ Limpar Resultados</button>
+                
+                <div id="testResults"></div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔍 Propriedades para Teste</h3>
+                
+                <!-- Propriedade jiojon -->
+                <div class="url-test">
+                    <h4>jiojon ⭐ NOVA</h4>
+                    <div class="url-links">
+                        <a href="/properties/jiojon.html" target="_blank">URL Amigável</a>
+                        <a href="/property.php?id=20" target="_blank">URL Direta</a>
+                        <a href="/api/buscar.php?id=20" target="_blank">API JSON</a>
+                    </div>
+                    <button class="test-btn" onclick="testUrl('/properties/jiojon.html', 'jiojon')">Testar URL Amigável</button>
+                    <button class="test-btn" onclick="testUrl('/property.php?id=20', 'jiojon')">Testar URL Direta</button>
+                    <div id="result-jiojon"></div>
+                </div>
+                
+                <!-- Propriedade lot-888 -->
+                <div class="url-test">
+                    <h4>lot 888 ⭐ NOVA</h4>
+                    <div class="url-links">
+                        <a href="/properties/lot-888.html" target="_blank">URL Amigável</a>
+                        <a href="/property.php?id=15" target="_blank">URL Direta</a>
+                        <a href="/api/buscar.php?id=15" target="_blank">API JSON</a>
+                    </div>
+                    <button class="test-btn" onclick="testUrl('/properties/lot-888.html', 'lot-888')">Testar URL Amigável</button>
+                    <button class="test-btn" onclick="testUrl('/property.php?id=15', 'lot-888')">Testar URL Direta</button>
+                    <div id="result-lot-888"></div>
+                </div>
+                
+                <!-- Propriedade 324-sandpiper-st -->
+                <div class="url-test">
+                    <h4>324 Sandpiper St</h4>
+                    <div class="url-links">
+                        <a href="/properties/324-sandpiper-st.html" target="_blank">URL Amigável</a>
+                        <a href="/property.php?id=1" target="_blank">URL Direta</a>
+                        <a href="/api/buscar.php?id=1" target="_blank">API JSON</a>
+                    </div>
+                    <button class="test-btn" onclick="testUrl('/properties/324-sandpiper-st.html', '324-sandpiper-st')">Testar URL Amigável</button>
+                    <button class="test-btn" onclick="testUrl('/property.php?id=1', '324-sandpiper-st')">Testar URL Direta</button>
+                    <div id="result-324-sandpiper-st"></div>
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>🔧 Informações de Debug</h3>
+                <div class="debug-info" id="debugInfo">
+                    Aguardando testes...
+                </div>
+            </div>
+            
+            <div class="test-section">
+                <h3>📋 Instruções de Teste</h3>
+                <ol>
+                    <li><strong>Teste Automático:</strong> Clique em "Testar Todas as URLs" para verificar todas as URLs automaticamente</li>
+                    <li><strong>Teste Manual:</strong> Clique nos botões individuais para testar cada URL</li>
+                    <li><strong>Verificação Visual:</strong> Clique nos links para abrir as páginas em novas abas</li>
+                    <li><strong>Console:</strong> Abra o console do navegador (F12) para ver logs detalhados</li>
+                    <li><strong>Cache:</strong> Se houver problemas, pressione Ctrl+F5 para forçar atualização</li>
+                </ol>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="refresh-btn" onclick="location.reload(true)">🔄 Atualizar Página</button>
+                <button class="refresh-btn" onclick="window.open('/admin/propriedades.php', '_blank')">⚙️ Testar Admin Panel</button>
+                <button class="refresh-btn" onclick="window.open('/test-property-description.html', '_blank')">📄 Página de Teste Anterior</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let testResults = [];
+        
+        function testUrl(url, propertyName) {
+            const resultDiv = document.getElementById(`result-${propertyName}`);
+            resultDiv.innerHTML = '<div class="status info">🔄 Testando...</div>';
+            
+            console.log(`🧪 Testando URL: ${url}`);
+            
+            fetch(url, { method: 'HEAD' })
+                .then(response => {
+                    const status = response.status;
+                    const statusText = response.statusText;
+                    
+                    console.log(`✅ Resposta para ${url}: ${status} ${statusText}`);
+                    
+                    if (status === 200) {
+                        resultDiv.innerHTML = `<div class="status success">✅ ${status} ${statusText} - URL funcionando!</div>`;
+                        testResults.push({ url, propertyName, status, success: true });
+                    } else {
+                        resultDiv.innerHTML = `<div class="status error">❌ ${status} ${statusText} - URL com problema</div>`;
+                        testResults.push({ url, propertyName, status, success: false });
+                    }
+                    
+                    updateDebugInfo();
+                })
+                .catch(error => {
+                    console.error(`❌ Erro ao testar ${url}:`, error);
+                    resultDiv.innerHTML = `<div class="status error">❌ Erro de conexão: ${error.message}</div>`;
+                    testResults.push({ url, propertyName, error: error.message, success: false });
+                    updateDebugInfo();
+                });
+        }
+        
+        function testAllUrls() {
+            const urls = [
+                { url: '/properties/jiojon.html', name: 'jiojon' },
+                { url: '/property.php?id=20', name: 'jiojon' },
+                { url: '/properties/lot-888.html', name: 'lot-888' },
+                { url: '/property.php?id=15', name: 'lot-888' },
+                { url: '/properties/324-sandpiper-st.html', name: '324-sandpiper-st' },
+                { url: '/property.php?id=1', name: '324-sandpiper-st' }
+            ];
+            
+            testResults = [];
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = '<div class="status info">🔄 Testando todas as URLs...</div>';
+            
+            urls.forEach((item, index) => {
+                setTimeout(() => {
+                    testUrl(item.url, item.name);
+                }, index * 500); // Delay entre testes
+            });
+            
+            setTimeout(() => {
+                showSummary();
+            }, urls.length * 500 + 1000);
+        }
+        
+        function testFriendlyUrls() {
+            const urls = [
+                { url: '/properties/jiojon.html', name: 'jiojon' },
+                { url: '/properties/lot-888.html', name: 'lot-888' },
+                { url: '/properties/324-sandpiper-st.html', name: '324-sandpiper-st' }
+            ];
+            
+            testResults = [];
+            urls.forEach((item, index) => {
+                setTimeout(() => {
+                    testUrl(item.url, item.name);
+                }, index * 500);
+            });
+        }
+        
+        function testDirectUrls() {
+            const urls = [
+                { url: '/property.php?id=20', name: 'jiojon' },
+                { url: '/property.php?id=15', name: 'lot-888' },
+                { url: '/property.php?id=1', name: '324-sandpiper-st' }
+            ];
+            
+            testResults = [];
+            urls.forEach((item, index) => {
+                setTimeout(() => {
+                    testUrl(item.url, item.name);
+                }, index * 500);
+            });
+        }
+        
+        function updateDebugInfo() {
+            const debugDiv = document.getElementById('debugInfo');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            let debugText = `🕐 Última atualização: ${timestamp}\n\n`;
+            debugText += `📊 Total de testes: ${testResults.length}\n`;
+            
+            const successful = testResults.filter(r => r.success).length;
+            const failed = testResults.filter(r => !r.success).length;
+            
+            debugText += `✅ Sucessos: ${successful}\n`;
+            debugText += `❌ Falhas: ${failed}\n\n`;
+            
+            debugText += `📋 Resultados detalhados:\n`;
+            testResults.forEach(result => {
+                if (result.success) {
+                    debugText += `✅ ${result.url} - ${result.status}\n`;
+                } else {
+                    debugText += `❌ ${result.url} - ${result.error || result.status}\n`;
+                }
+            });
+            
+            debugDiv.textContent = debugText;
+        }
+        
+        function showSummary() {
+            const resultsDiv = document.getElementById('testResults');
+            const successful = testResults.filter(r => r.success).length;
+            const total = testResults.length;
+            
+            if (successful === total) {
+                resultsDiv.innerHTML = `<div class="status success">🎉 Todos os testes passaram! (${successful}/${total})</div>`;
+            } else if (successful > 0) {
+                resultsDiv.innerHTML = `<div class="status warning">⚠️ Alguns testes falharam (${successful}/${total})</div>`;
+            } else {
+                resultsDiv.innerHTML = `<div class="status error">❌ Todos os testes falharam (${successful}/${total})</div>`;
+            }
+        }
+        
+        function clearResults() {
+            testResults = [];
+            document.getElementById('testResults').innerHTML = '';
+            document.getElementById('debugInfo').textContent = 'Resultados limpos. Aguardando novos testes...';
+            
+            // Limpar resultados individuais
+            ['jiojon', 'lot-888', '324-sandpiper-st'].forEach(name => {
+                const div = document.getElementById(`result-${name}`);
+                if (div) div.innerHTML = '';
+            });
+        }
+        
+        window.onload = function() {
+            console.log('🔍 Diagnóstico de URLs carregado');
+            console.log('🧪 Pronto para testar URLs de propriedades');
+            
+            // Teste automático ao carregar
+            setTimeout(() => {
+                testAllUrls();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

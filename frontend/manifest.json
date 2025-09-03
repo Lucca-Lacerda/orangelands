@@ -1,0 +1,23 @@
+{
+  "name": "Orange Lands USA - Terrenos na Flórida",
+  "short_name": "Orange Lands",
+  "description": "Especialistas em terrenos na Flórida, prontos para encontrar o terreno perfeito para você.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/hero-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "real-estate"],
+  "lang": "pt-BR"
+}

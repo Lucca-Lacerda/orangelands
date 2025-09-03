@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste do Modal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-md mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Teste do Modal</h1>
+        
+        <button onclick="openPurchaseModal()" class="w-full px-4 py-3 rounded-xl border border-orange-300 text-orange-700 text-center font-medium hover:bg-orange-50 transition-colors">
+            🛒 Comprar Terreno
+        </button>
+        
+        <div class="mt-4 text-sm text-gray-600">
+            <p>Clique no botão acima para testar o modal</p>
+        </div>
+    </div>
+
+    <!-- Modal de Compra -->
+    <div id="purchaseModal" class="fixed inset-0 bg-black bg-opacity-50 z-[9999] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-900">Comprar Terreno</h2>
+                    <button onclick="closePurchaseModal()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+                </div>
+                <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                    <h3 class="font-semibold text-lg">324 Sandpiper St</h3>
+                    <p class="text-gray-600">Lake Placid, Flórida 33852</p>
+                    <p class="text-gray-600">Parcel: C-20-36-30-140-0180-0170</p>
+                    <p class="text-gray-600">0.5 acres</p>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <h3 class="text-lg font-semibold mb-4">Opções de Pagamento</h3>
+                
+                <!-- Opção 1: Pagamento à Vista -->
+                <div class="mb-6 p-4 border-2 border-green-200 rounded-lg bg-green-50">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-semibold text-green-800">Pagamento à Vista</h4>
+                        <span class="text-sm text-green-600 font-medium">Economia de 6%</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>Preço original:</span>
+                            <span class="font-semibold">$15,500</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Desconto (6%):</span>
+                            <span class="text-green-600 font-semibold">$930</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold text-green-800">
+                            <span>Preço final:</span>
+                            <span>$14,570</span>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 px-4 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition-colors">
+                        Comprar à Vista
+                    </button>
+                </div>
+                
+                <!-- Opção 2: Financiamento Parcelado -->
+                <div class="mb-6 p-4 border-2 border-blue-200 rounded-lg bg-blue-50">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-semibold text-blue-800">Financiamento Parcelado</h4>
+                        <span class="text-sm text-blue-600 font-medium">3 anos • 20% entrada</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>Preço do terreno:</span>
+                            <span class="font-semibold">$15,500</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Entrada (20%):</span>
+                            <span class="font-semibold">$3,100</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Valor financiado:</span>
+                            <span class="font-semibold">$12,400</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Parcelas (36x):</span>
+                            <span class="font-semibold">$375</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Taxa de juros:</span>
+                            <span class="text-sm text-gray-600">8.99% ao ano</span>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 px-4 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+                        Financiar Terreno
+                    </button>
+                </div>
+                
+                <!-- Informações de Contato -->
+                <div class="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                    <h4 class="font-semibold text-orange-800 mb-2">Precisa de ajuda?</h4>
+                    <p class="text-sm text-orange-700 mb-3">Nossa equipe está pronta para ajudar você a escolher a melhor opção de pagamento.</p>
+                    <div class="flex gap-2">
+                        <button onclick="contactConsultant()" class="flex-1 px-4 py-2 bg-orange-600 text-white text-center font-medium rounded-lg hover:bg-orange-700 transition-colors">
+                            Falar com Consultor
+                        </button>
+                        <a href="https://wa.me/14074210074" target="_blank" class="flex-1 px-4 py-2 border border-orange-300 text-orange-700 text-center font-medium rounded-lg hover:bg-orange-50 transition-colors">
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal de compra
+        function openPurchaseModal() {
+            console.log('Abrindo modal...');
+            const modal = document.getElementById('purchaseModal');
+            if (modal) {
+                console.log('Modal encontrado, removendo hidden...');
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                console.log('Modal aberto com sucesso!');
+            } else {
+                console.error('Modal não encontrado!');
+            }
+        }
+
+        function closePurchaseModal() {
+            console.log('Fechando modal...');
+            const modal = document.getElementById('purchaseModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                console.log('Modal fechado com sucesso!');
+            }
+        }
+
+        function contactConsultant() {
+            console.log('Contatando consultor...');
+            closePurchaseModal();
+            alert('Função de contato executada!');
+        }
+
+        // Fechar modal ao clicar fora
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('purchaseModal');
+            if (e.target === modal) {
+                closePurchaseModal();
+            }
+        });
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePurchaseModal();
+            }
+        });
+
+        console.log('Script carregado, funções disponíveis:', {
+            openPurchaseModal: typeof openPurchaseModal,
+            closePurchaseModal: typeof closePurchaseModal,
+            contactConsultant: typeof contactConsultant
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste DataTable Viewer - Orange Lands USA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .success { border-color: #28a745; background: #d4edda; }
+        .error { border-color: #dc3545; background: #f8d7da; }
+        .warning { border-color: #ffc107; background: #fff3cd; }
+        .info { border-color: #17a2b8; background: #d1ecf1; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+        }
+        
+        .property-image {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste DataTable para Viewer</h1>
+        <p><strong>Orange Lands USA</strong> - Teste de correção do erro DataTables</p>
+        
+        <div class="test-section info">
+            <h3>🔧 Problema Identificado</h3>
+            <p><strong>Erro:</strong> DataTables warning: table id=propertiesTable - Requested unknown parameter '8' for row 0, column 8</p>
+            <p><strong>Causa:</strong> O cabeçalho da tabela sempre tem a coluna "Ações" (índice 8), mas quando é viewer, a função displayProperties não adicionava a coluna de ações nas linhas.</p>
+            <p><strong>Solução:</strong> Sempre adicionar a coluna de ações (mesmo que vazia para viewer) para manter a consistência entre cabeçalho e linhas.</p>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Teste de Estrutura da Tabela</h3>
+            <p>Verificando se a estrutura da tabela está correta:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Coluna</th>
+                        <th>Índice</th>
+                        <th>Conteúdo</th>
+                        <th>Visível para Viewer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ID</td>
+                        <td>0</td>
+                        <td>property.id</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Imagem</td>
+                        <td>1</td>
+                        <td>property.imagem_url</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Título</td>
+                        <td>2</td>
+                        <td>property.titulo</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Preço</td>
+                        <td>3</td>
+                        <td>formatPrice(property.preco)</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Endereço</td>
+                        <td>4</td>
+                        <td>property.endereco</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Acres</td>
+                        <td>5</td>
+                        <td>property.acres</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Parcel</td>
+                        <td>6</td>
+                        <td>property.parcel</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Status</td>
+                        <td>7</td>
+                        <td>getStatusLabel(property.status)</td>
+                        <td>✅ Sim</td>
+                    </tr>
+                    <tr>
+                        <td>Ações</td>
+                        <td>8</td>
+                        <td>getActionButtons(property) ou ''</td>
+                        <td>❌ Não (escondida)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Correção Implementada</h3>
+            <p><strong>Antes (❌ Incorreto):</strong></p>
+            <pre><code>// Adicionar coluna de ações apenas se não for viewer
+if (!isViewer) {
+    row.push(getActionButtons(property));
+}
+// ❌ Para viewer, não adicionava a coluna, causando erro no DataTables</code></pre>
+            
+            <p><strong>Depois (✅ Correto):</strong></p>
+            <pre><code>// Sempre adicionar coluna de ações (mesmo que vazia para viewer)
+if (!isViewer) {
+    row.push(getActionButtons(property));
+} else {
+    row.push(''); // Adicionar célula vazia para viewer
+}
+// ✅ Para viewer, adiciona célula vazia, mantendo consistência</code></pre>
+        </div>
+        
+        <div class="test-section">
+            <h3>📝 Instruções para Teste</h3>
+            <ol>
+                <li>Acesse o admin: <code>http://localhost:8000/admin/propriedades.php</code></li>
+                <li>Faça login como <strong>viewer</strong></li>
+                <li>Clique em "Propriedades" no menu</li>
+                <li>Verifique se não aparece mais o erro do DataTables</li>
+                <li>Verifique se a tabela carrega normalmente</li>
+                <li>Verifique se a coluna "Ações" está escondida</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>🧪 Teste de Diferentes Roles</h3>
+            <p>Teste com diferentes tipos de usuário:</p>
+            <ul>
+                <li><strong>Admin:</strong> Deve ver todas as colunas, incluindo ações</li>
+                <li><strong>Editor:</strong> Deve ver todas as colunas, incluindo ações</li>
+                <li><strong>Viewer:</strong> Deve ver todas as colunas, exceto ações (escondida)</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        console.log('🚀 Página de teste do DataTable para viewer carregada');
+        console.log('🔧 Verificando correção do erro DataTables');
+        console.log('📝 Acesse o admin como viewer para testar');
+        
+        // Simular a lógica corrigida
+        function simulateDisplayProperties(isViewer) {
+            const row = [
+                '1', // ID
+                '<img src="..." class="property-image">', // Imagem
+                'Teste', // Título
+                '$100,000', // Preço
+                '123 Test St', // Endereço
+                '5 acres', // Acres
+                'P001', // Parcel
+                'Disponível' // Status
+            ];
+            
+            // Sempre adicionar coluna de ações (mesmo que vazia para viewer)
+            if (!isViewer) {
+                row.push('<button>Editar</button>'); // Ações
+            } else {
+                row.push(''); // Célula vazia para viewer
+            }
+            
+            console.log(`Simulação para ${isViewer ? 'viewer' : 'admin/editor'}:`, {
+                totalColumns: row.length,
+                hasActions: row[8] !== '',
+                actionsContent: row[8] || 'vazio'
+            });
+            
+            return row;
+        }
+        
+        // Testar com diferentes roles
+        console.log('🧪 Testando lógica corrigida:');
+        simulateDisplayProperties(false); // Admin/Editor
+        simulateDisplayProperties(true);  // Viewer
+    </script>
+</body>
+</html>
